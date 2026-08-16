@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoRL — Conference on Robot Learning</title>
 <style>
 :root{
@@ -365,27 +365,41 @@ a{color:inherit}
 .page4 .sources li{font-size:5.18pt;line-height:1.28;margin-bottom:.85mm}
 
 </style>
-</head>
+<style>.language-toggle{
+  position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;
+  min-width:74px;height:38px;padding:0 15px;border:1px solid rgba(23,44,66,.22);border-radius:999px;
+  background:rgba(255,255,255,.94);color:#17314a;box-shadow:0 5px 18px rgba(15,31,50,.16);
+  font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.035em;
+  cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+}
+.language-toggle:hover{background:#fff;box-shadow:0 7px 22px rgba(15,31,50,.22)}
+.language-toggle:focus-visible{outline:3px solid #72b9ef;outline-offset:3px}
+@media(max-width:600px){.language-toggle{top:10px;right:10px;min-width:68px;height:36px;padding:0 12px}}
+@media print{.language-toggle{display:none!important}}
+@media (min-width:851px), print{
+html[lang="en"] body > .page:first-of-type .inner{transform:scale(.99);transform-origin:top left;width:101.0101%}
+html[lang="en"] .page4 .inner{transform:scale(.95);transform-origin:top left;width:105.2632%}
+}</style></head>
 <body>
 
-<!-- PAGE 1 -->
+<button class="language-toggle" type="button" aria-label="Switch to English" title="Switch to English">EN</button><!-- PAGE 1 -->
 <section class="page">
 <div class="topbar"></div>
 <div class="inner">
   <div class="eyebrow">Conference on Robot Learning · Robotics × Machine Learning</div>
   <h1>CoRL</h1>
-  <div class="subtitle">
+  <div class="subtitle" data-bilingual-id="c0">
     <strong>Conference on Robot Learning</strong><br>
     machine learning을 robot에 “적용”하는 데서 끝나지 않고, learning이 perception·action·interaction·embodiment를 실제로 어떻게 바꾸는지를 집중적으로 다루는 selective single-track conference
   </div>
 
   <div class="hero">
-    <div class="big">
+    <div class="big" data-bilingual-id="c1">
       CoRL을 단순히 <strong>“robotics 논문이 많이 나오는 ML conference”</strong>라고 이해하면 핵심을 놓치게 된다.
       CoRL는 처음부터 <strong>robotics와 machine learning 두 community를 같은 문제 위에서 만나게 하기 위해</strong> 만들어졌다.
       학습 방법 자체보다, 그 방법이 robot의 sensing·decision·control·data·embodiment와 어떻게 맞물리는지가 중요하다.
     </div>
-    <div class="small">
+    <div class="small" data-bilingual-id="c2">
       2026 CFP는 CoRL을 <strong>selective, single-track international conference</strong>라고 명시한다.
       또한 submission은 core robotics problem을 중심으로 해야 하며, 제안한 model·algorithm·dataset·benchmark가 robotics에 왜 의미 있는지를 보여야 한다.
       robotics focus가 없는 논문은 full review 없이 반환될 수 있다.
@@ -393,33 +407,33 @@ a{color:inherit}
   </div>
 
   <div class="facts">
-    <div class="fact"><b>Since 2017</b><span>Mountain View에서 시작한 robot-learning 전문 annual conference</span></div>
-    <div class="fact"><b>Single Track</b><span>robot learning의 서로 다른 문제를 같은 technical conversation 안에 둠</span></div>
-    <div class="fact"><b>8 Pages</b><span>CoRL 2026 initial submission main text · camera-ready는 9쪽 허용</span></div>
-    <div class="fact"><b>PMLR + OpenReview</b><span>archival proceedings + 공개 가능한 review ecosystem</span></div>
+    <div class="fact" data-bilingual-id="c3"><b>Since 2017</b><span>Mountain View에서 시작한 robot-learning 전문 annual conference</span></div>
+    <div class="fact" data-bilingual-id="c4"><b>Single Track</b><span>robot learning의 서로 다른 문제를 같은 technical conversation 안에 둠</span></div>
+    <div class="fact" data-bilingual-id="c5"><b>8 Pages</b><span>CoRL 2026 initial submission main text · camera-ready는 9쪽 허용</span></div>
+    <div class="fact" data-bilingual-id="c6"><b>PMLR + OpenReview</b><span>archival proceedings + 공개 가능한 review ecosystem</span></div>
   </div>
 
   <section class="section">
     <div class="section-head">
       <div>
         <div class="section-kicker">Identity</div>
-        <h2>CoRL은 “learning”보다 “robot learning”을 본다</h2>
+        <h2 data-bilingual-id="c7">CoRL은 “learning”보다 “robot learning”을 본다</h2>
       </div>
       <div class="section-note">The robotics problem must remain central</div>
     </div>
 
     <div class="twocol">
       <div class="box">
-        <h3>Learning method가 아니라 robot capability가 출발점</h3>
-        <p>
+        <h3 data-bilingual-id="c8">Learning method가 아니라 robot capability가 출발점</h3>
+        <p data-bilingual-id="c9">
           RL·imitation·foundation model·world model·self-supervision 같은 방법론은 모두 환영되지만,
           논문의 중심 질문은 <strong>robot이 무엇을 더 잘 인지·학습·조작·이동·상호작용하게 되는가</strong>여야 한다.
           일반 ML benchmark의 성능 향상을 robot dataset으로 보여주는 것만으로는 CoRL의 목적과 충분히 맞지 않을 수 있다.
         </p>
       </div>
       <div class="box soft">
-        <h3>Simulation을 허용하지만 embodiment를 잊으면 안 된다</h3>
-        <p>
+        <h3 data-bilingual-id="c10">Simulation을 허용하지만 embodiment를 잊으면 안 된다</h3>
+        <p data-bilingual-id="c11">
           2026 CFP는 real-robot experiment를 권장하며,
           simulation experiment라면 <strong>실제 robot으로 transfer될 수 있다는 설득력 있는 evidence</strong>를 요구한다.
           즉, simulation 자체가 문제가 아니라 dynamics·contact·sensor·action·data collection이라는 physical reality를 어떻게 다루는지가 중요하다.
@@ -432,13 +446,13 @@ a{color:inherit}
     <div class="section-head">
       <div>
         <div class="section-kicker">Scope</div>
-        <h2>Robot learning이라는 한 축 안에서도 상당히 넓다</h2>
+        <h2 data-bilingual-id="c12">Robot learning이라는 한 축 안에서도 상당히 넓다</h2>
       </div>
     </div>
 
     <div class="scope-grid">
       <div class="scope">
-        <h3>Learning & Decision</h3>
+        <h3>Learning &amp; Decision</h3>
         <ul>
           <li>Reinforcement · imitation · offline RL</li>
           <li>Model-based · model-free learning</li>
@@ -470,8 +484,8 @@ a{color:inherit}
     </div>
 
     <div class="rule">
-      <div class="tag">2026 CFP의<br>가장 중요한 기준</div>
-      <div class="txt">
+      <div class="tag" data-bilingual-id="c13">2026 CFP의<br>가장 중요한 기준</div>
+      <div class="txt" data-bilingual-id="c14">
         <b>“Submissions should focus on a core robotics problem.”</b>
         그리고 모든 submission은 limiting assumptions·failure modes·experimental limitations를 명시한
         <b>Limitations section</b>을 반드시 포함해야 한다.
@@ -482,15 +496,15 @@ a{color:inherit}
     <div class="identity-grid">
       <div class="identity-card">
         <h3>Embodiment</h3>
-        <p>robot body, action space, contact, sensor, dynamics가 generic ML problem을 robotics problem으로 바꾼다.</p>
+        <p data-bilingual-id="c15">robot body, action space, contact, sensor, dynamics가 generic ML problem을 robotics problem으로 바꾼다.</p>
       </div>
       <div class="identity-card">
         <h3>Data</h3>
-        <p>누가 어떻게 demonstration을 모으고, teleoperate하고, simulate하고, scale하는지가 algorithm만큼 중요하다.</p>
+        <p data-bilingual-id="c16">누가 어떻게 demonstration을 모으고, teleoperate하고, simulate하고, scale하는지가 algorithm만큼 중요하다.</p>
       </div>
       <div class="identity-card">
         <h3>Generalization</h3>
-        <p>새 image가 아니라 새 object·task·scene·language·embodiment에서 행동이 유지되는지를 묻는다.</p>
+        <p data-bilingual-id="c17">새 image가 아니라 새 object·task·scene·language·embodiment에서 행동이 유지되는지를 묻는다.</p>
       </div>
     </div>
   </section>
@@ -504,8 +518,8 @@ a{color:inherit}
 <div class="inner">
   <div class="page-title-row">
     <div>
-      <div class="eyebrow">History & Research Culture</div>
-      <h2>2017년부터 10년 — robot learning이 독립 community가 된 과정</h2>
+      <div class="eyebrow">History &amp; Research Culture</div>
+      <h2 data-bilingual-id="c18">2017년부터 10년 — robot learning이 독립 community가 된 과정</h2>
     </div>
     <div class="num">02</div>
   </div>
@@ -514,43 +528,43 @@ a{color:inherit}
     <div class="timeline">
       <div class="event">
         <div class="year">2017</div>
-        <div class="txt"><strong>첫 CoRL이 Mountain View에서 개최.</strong> Ken Goldberg·Sergey Levine·Vincent Vanhoucke가 General Co-Chairs를 맡았고, IFRR의 조직 지원과 PMLR publication을 통해 robotics × ML의 독립 conference가 출범했다.</div>
+        <div class="txt" data-bilingual-id="c19"><strong>첫 CoRL이 Mountain View에서 개최.</strong> Ken Goldberg·Sergey Levine·Vincent Vanhoucke가 General Co-Chairs를 맡았고, IFRR의 조직 지원과 PMLR publication을 통해 robotics × ML의 독립 conference가 출범했다.</div>
       </div>
       <div class="event">
         <div class="year">2018–19</div>
-        <div class="txt"><strong>Zurich → Osaka</strong>로 이어지며 빠르게 국제화된다. 2019 공식 소개는 첫 두 edition에 약 350명의 robotics·ML 연구자가 모였다고 기록한다.</div>
+        <div class="txt" data-bilingual-id="c20"><strong>Zurich → Osaka</strong>로 이어지며 빠르게 국제화된다. 2019 공식 소개는 첫 두 edition에 약 350명의 robotics·ML 연구자가 모였다고 기록한다.</div>
       </div>
       <div class="event">
         <div class="year">2020–22</div>
-        <div class="txt"><strong>Boston → London → Auckland.</strong> deep RL·imitation·representation learning이 manipulation과 locomotion을 넘어 navigation·autonomous driving·safety·simulation으로 확장된다.</div>
+        <div class="txt" data-bilingual-id="c21"><strong>Boston → London → Auckland.</strong> deep RL·imitation·representation learning이 manipulation과 locomotion을 넘어 navigation·autonomous driving·safety·simulation으로 확장된다.</div>
       </div>
       <div class="event">
         <div class="year">2023</div>
-        <div class="txt"><strong>Atlanta.</strong> RT-2, VoxPoser, SayPlan, language-to-reward, uncertainty-aware LLM planning 등 foundation-model 시대의 robot learning이 본격적으로 program의 중심에 들어온다.</div>
+        <div class="txt" data-bilingual-id="c22"><strong>Atlanta.</strong> RT-2, VoxPoser, SayPlan, language-to-reward, uncertainty-aware LLM planning 등 foundation-model 시대의 robot learning이 본격적으로 program의 중심에 들어온다.</div>
       </div>
       <div class="event">
         <div class="year">2024</div>
-        <div class="txt"><strong>Munich · 8th edition.</strong> 공식 사이트 기준 671 submissions. humanoid whole-body learning, diffusion policy, differentiable simulation, VLM/VLA, generalist policy가 빠르게 증가했다.</div>
+        <div class="txt" data-bilingual-id="c23"><strong>Munich · 8th edition.</strong> 공식 사이트 기준 671 submissions. humanoid whole-body learning, diffusion policy, differentiable simulation, VLM/VLA, generalist policy가 빠르게 증가했다.</div>
       </div>
       <div class="event">
         <div class="year">2025</div>
-        <div class="txt"><strong>Seoul COEX.</strong> Humanoids 2025와 co-location. main oral program이 Manipulation · Perception · Planning/Safety/Robustness · Locomotion · Humanoid/Hardware로 나뉘며 현재 CoRL의 breadth를 잘 보여줬다.</div>
+        <div class="txt" data-bilingual-id="c24"><strong>Seoul COEX.</strong> Humanoids 2025와 co-location. main oral program이 Manipulation · Perception · Planning/Safety/Robustness · Locomotion · Humanoid/Hardware로 나뉘며 현재 CoRL의 breadth를 잘 보여줬다.</div>
       </div>
       <div class="event">
         <div class="year">2026</div>
-        <div class="txt"><strong>10th Conference on Robot Learning · Austin, Texas · Nov 9–12.</strong> robotics focus, Limitations section, reciprocal reviewing, Gen-AI disclosure 등 review/process 정책을 더 명시적으로 강화했다.</div>
+        <div class="txt" data-bilingual-id="c25"><strong>10th Conference on Robot Learning · Austin, Texas · Nov 9–12.</strong> robotics focus, Limitations section, reciprocal reviewing, Gen-AI disclosure 등 review/process 정책을 더 명시적으로 강화했다.</div>
       </div>
     </div>
   </section>
 
   <div class="bridge">
     <div class="dark">
-      <h3>CoRL과 NeurIPS/ICML/ICLR의 차이는 “난이도”가 아니다</h3>
-      <p>
+      <h3 data-bilingual-id="c26">CoRL과 NeurIPS/ICML/ICLR의 차이는 “난이도”가 아니다</h3>
+      <p data-bilingual-id="c27">
         generic ML venue에서 robot이 하나의 application domain일 수 있다면,
         CoRL에서는 <strong>robotics constraint 자체가 learning problem을 정의</strong>하는 경우가 많다.
       </p>
-      <p>
+      <p data-bilingual-id="c28">
         적은 real data, expensive interaction, embodiment shift, contact dynamics,
         partial observability, human supervision, safety constraint가
         method design과 evaluation의 중심으로 들어오는 것이 자연스럽다.
@@ -558,14 +572,14 @@ a{color:inherit}
     </div>
 
     <div class="white">
-      <h3>CoRL 2026 review culture에서 눈에 띄는 점</h3>
+      <h3 data-bilingual-id="c29">CoRL 2026 review culture에서 눈에 띄는 점</h3>
       <ul>
-        <li>double-blind OpenReview이며 accepted paper와 reviews는 decision 후 공개·de-anonymize된다.</li>
-        <li>accepted paper는 Proceedings of Machine Learning Research(PMLR)에 출판된다.</li>
-        <li>최소 두 명의 reviewer를 목표로 한다.</li>
-        <li>모든 submission은 qualified author 한 명을 reviewer로 지정하는 reciprocal reviewing 원칙이 있다.</li>
-        <li>한 author가 3편 이상 제출하면 원칙적으로 reviewer participation이 필요하다.</li>
-        <li>초기 점수가 일정 기준에 못 미치면 rebuttal 없이 first-round rejection 후보가 될 수 있다.</li>
+        <li data-bilingual-id="c30">double-blind OpenReview이며 accepted paper와 reviews는 decision 후 공개·de-anonymize된다.</li>
+        <li data-bilingual-id="c31">accepted paper는 Proceedings of Machine Learning Research(PMLR)에 출판된다.</li>
+        <li data-bilingual-id="c32">최소 두 명의 reviewer를 목표로 한다.</li>
+        <li data-bilingual-id="c33">모든 submission은 qualified author 한 명을 reviewer로 지정하는 reciprocal reviewing 원칙이 있다.</li>
+        <li data-bilingual-id="c34">한 author가 3편 이상 제출하면 원칙적으로 reviewer participation이 필요하다.</li>
+        <li data-bilingual-id="c35">초기 점수가 일정 기준에 못 미치면 rebuttal 없이 first-round rejection 후보가 될 수 있다.</li>
       </ul>
     </div>
   </div>
@@ -583,8 +597,8 @@ a{color:inherit}
 
   <div class="program-anatomy">
     <div class="pa-head">
-      <div class="pa-title">Single-track이 만드는<br>CoRL의 연구 conversation</div>
-      <div class="pa-text">
+      <div class="pa-title" data-bilingual-id="c36">Single-track이 만드는<br>CoRL의 연구 conversation</div>
+      <div class="pa-text" data-bilingual-id="c37">
         manipulation researcher가 locomotion·driving·safe control·VLA 발표를 같은 program에서 보고,
         ML researcher가 robot hardware와 data-collection constraint를 반복해서 접하게 된다.
         이 구조 때문에 “내 benchmark에서 이겼다”보다 서로 다른 robot-learning problems 사이에 전달되는 principle이 중요해진다.
@@ -594,7 +608,7 @@ a{color:inherit}
       <span>Manipulation</span>
       <span>Perception</span>
       <span>Planning</span>
-      <span>Safety & Robustness</span>
+      <span>Safety &amp; Robustness</span>
       <span>Locomotion</span>
       <span>Humanoids</span>
       <span>Hardware</span>
@@ -602,21 +616,21 @@ a{color:inherit}
       <span>Autonomous Driving</span>
       <span>World Models</span>
       <span>Foundation Models</span>
-      <span>Datasets & Benchmarks</span>
+      <span>Datasets &amp; Benchmarks</span>
     </div>
   </div>
 
   <div class="review-flow">
     <div class="review-step"><b>01 · Submit</b><span>8-page main text, double-blind, mandatory Limitations section.</span></div>
-    <div class="review-step"><b>02 · Review</b><span>OpenReview 기반. 최소 2 reviewers를 목표로 하고 AC/SAC가 판단을 조정.</span></div>
-    <div class="review-step"><b>03 · Triage</b><span>weak accept 이상 score가 전혀 없는 paper는 rebuttal 없는 1차 reject 후보가 될 수 있음.</span></div>
-    <div class="review-step"><b>04 · Rebuttal</b><span>남은 paper는 1-page PDF rebuttal. factual error를 바로잡는 데 집중.</span></div>
-    <div class="review-step"><b>05 · Present</b><span>accepted paper는 모두 poster, 일부는 oral spotlight. 최종 논문은 PMLR archival proceedings.</span></div>
+    <div class="review-step" data-bilingual-id="c38"><b>02 · Review</b><span>OpenReview 기반. 최소 2 reviewers를 목표로 하고 AC/SAC가 판단을 조정.</span></div>
+    <div class="review-step" data-bilingual-id="c39"><b>03 · Triage</b><span>weak accept 이상 score가 전혀 없는 paper는 rebuttal 없는 1차 reject 후보가 될 수 있음.</span></div>
+    <div class="review-step" data-bilingual-id="c40"><b>04 · Rebuttal</b><span>남은 paper는 1-page PDF rebuttal. factual error를 바로잡는 데 집중.</span></div>
+    <div class="review-step" data-bilingual-id="c41"><b>05 · Present</b><span>accepted paper는 모두 poster, 일부는 oral spotlight. 최종 논문은 PMLR archival proceedings.</span></div>
   </div>
 
   <div class="workshop-box">
     <div class="wb-title">2026: “workshops should be<br>workshops again”</div>
-    <div class="wb-text">
+    <div class="wb-text" data-bilingual-id="c42">
       CoRL 2026 workshop CFP는 최근 workshop이 mini-conference처럼 연속 invited talk 중심이 된 흐름을 명시적으로 비판하고,
       <strong>open problem을 함께 풀고 토론하는 interactive format</strong>으로 돌아가겠다고 선언했다.
       speaker를 소수로 제한하고 breakout·brainstorming·live demo를 권장하며, 행사 뒤에는 whitepaper나 community report 같은
@@ -634,17 +648,17 @@ a{color:inherit}
   <div class="page-title-row">
     <div>
       <div class="eyebrow">How to Read and Write a CoRL Paper</div>
-      <h2>무엇이 “CoRL다운 논문”을 만드는가</h2>
+      <h2 data-bilingual-id="c43">무엇이 “CoRL다운 논문”을 만드는가</h2>
     </div>
     <div class="num">03</div>
   </div>
 
   <div class="hero" style="margin-top:3.65mm">
-    <div class="big">
+    <div class="big" data-bilingual-id="c44">
       CoRL다운 paper는 <strong>최신 ML method를 robot benchmark에 적용한 논문</strong>보다,
       robot learning의 병목 때문에 새로운 learning formulation·data strategy·representation·evaluation이 필요해진 논문에 가깝다.
     </div>
-    <div class="small">
+    <div class="small" data-bilingual-id="c45">
       learning은 목적이 아니라 robot capability를 만드는 수단이다.
       결국 좋은 CoRL paper는 “이 model이 새롭다”와 함께 “이 robot problem은 이제 이전과 다르게 풀린다”를 보여줘야 한다.
     </div>
@@ -653,37 +667,37 @@ a{color:inherit}
   <section class="section">
     <div class="matrix">
       <div class="row header">
-        <div>관점</div><div>ML-paper-shaped</div><div>CoRL-shaped</div>
+        <div data-bilingual-id="c46">관점</div><div>ML-paper-shaped</div><div>CoRL-shaped</div>
       </div>
       <div class="row">
         <div class="label">Problem</div>
-        <div>새 architecture를 robotics dataset에서 평가</div>
-        <div>robot의 interaction·embodiment·data·safety 병목이 learning problem을 정의</div>
+        <div data-bilingual-id="c47">새 architecture를 robotics dataset에서 평가</div>
+        <div data-bilingual-id="c48">robot의 interaction·embodiment·data·safety 병목이 learning problem을 정의</div>
       </div>
       <div class="row">
         <div class="label">Generalization</div>
         <div>held-out validation/test distribution</div>
-        <div>new task · object · scene · instruction · user · embodiment · dynamics로 확장</div>
+        <div data-bilingual-id="c49">new task · object · scene · instruction · user · embodiment · dynamics로 확장</div>
       </div>
       <div class="row">
         <div class="label">Data</div>
-        <div>dataset이 주어진 뒤 model design을 최적화</div>
-        <div>어떤 data를 어떻게 모으고 재사용·합성·teleoperate할지 자체가 contribution</div>
+        <div data-bilingual-id="c50">dataset이 주어진 뒤 model design을 최적화</div>
+        <div data-bilingual-id="c51">어떤 data를 어떻게 모으고 재사용·합성·teleoperate할지 자체가 contribution</div>
       </div>
       <div class="row">
         <div class="label">Evaluation</div>
-        <div>offline metric과 benchmark leaderboard</div>
-        <div>task success · real interaction · transfer · failure · intervention까지 robotics consequence 측정</div>
+        <div data-bilingual-id="c52">offline metric과 benchmark leaderboard</div>
+        <div data-bilingual-id="c53">task success · real interaction · transfer · failure · intervention까지 robotics consequence 측정</div>
       </div>
       <div class="row">
         <div class="label">Simulation</div>
-        <div>simulation result 자체가 충분한 algorithm test</div>
-        <div>physical robot에 왜 옮겨갈지 또는 어떤 reality gap을 다루는지 설득</div>
+        <div data-bilingual-id="c54">simulation result 자체가 충분한 algorithm test</div>
+        <div data-bilingual-id="c55">physical robot에 왜 옮겨갈지 또는 어떤 reality gap을 다루는지 설득</div>
       </div>
       <div class="row">
         <div class="label">Limitations</div>
-        <div>discussion 마지막에 간략히 기술</div>
-        <div>2026 기준 mandatory section — limiting assumption과 failure mode를 명시적으로 연구 결과에 포함</div>
+        <div data-bilingual-id="c56">discussion 마지막에 간략히 기술</div>
+        <div data-bilingual-id="c57">2026 기준 mandatory section — limiting assumption과 failure mode를 명시적으로 연구 결과에 포함</div>
       </div>
     </div>
   </section>
@@ -691,21 +705,21 @@ a{color:inherit}
   <div class="framing">
     <div class="frame ml">
       <div class="label">ML applied to robotics</div>
-      <div class="sample">
+      <div class="sample" data-bilingual-id="c58">
         “최신 transformer backbone을 robot dataset에 적용해 기존 model 대비 평균 accuracy를 개선했다.”
       </div>
-      <div class="explain">
+      <div class="explain" data-bilingual-id="c59">
         결과가 좋아도 robot action, data collection, embodiment, downstream task와 연결되지 않으면
         왜 CoRL에서 다뤄야 하는지가 약해질 수 있다.
       </div>
     </div>
     <div class="frame corl">
       <div class="label">CoRL-shaped</div>
-      <div class="sample">
+      <div class="sample" data-bilingual-id="c60">
         “real robot data가 적고 task가 계속 바뀌는 문제를 해결하기 위해 representation/data/policy를 새롭게 설계하고,
         unseen task와 physical execution에서 generalization을 검증한다.”
       </div>
-      <div class="explain">
+      <div class="explain" data-bilingual-id="c61">
         RT-2, R3M, DayDreamer, ReSkin처럼 learning contribution이 robot system의 data regime·sensor·action과 직접 맞물리는 사례가 좋은 예다.
       </div>
     </div>
@@ -716,24 +730,24 @@ a{color:inherit}
       <div class="section-kicker" style="margin-bottom:1.65mm">What students should learn</div>
       <div class="lesson-list">
         <div class="lesson">
-          <h3>“robotics focus”를 introduction 첫 문단에서 증명한다</h3>
-          <p>method를 먼저 소개하지 말고, 어떤 physical/interactive constraint 때문에 기존 learning approach가 부족한지 보여준다.</p>
+          <h3 data-bilingual-id="c62">“robotics focus”를 introduction 첫 문단에서 증명한다</h3>
+          <p data-bilingual-id="c63">method를 먼저 소개하지 말고, 어떤 physical/interactive constraint 때문에 기존 learning approach가 부족한지 보여준다.</p>
         </div>
         <div class="lesson">
-          <h3>Data engine을 method의 부록처럼 다루지 않는다</h3>
-          <p>demonstration source, teleoperation, synthetic data, replay, pretraining corpus가 policy behavior를 결정한다. 데이터 설계도 contribution일 수 있다.</p>
+          <h3 data-bilingual-id="c64">Data engine을 method의 부록처럼 다루지 않는다</h3>
+          <p data-bilingual-id="c65">demonstration source, teleoperation, synthetic data, replay, pretraining corpus가 policy behavior를 결정한다. 데이터 설계도 contribution일 수 있다.</p>
         </div>
         <div class="lesson">
-          <h3>Real robot이 어렵다면 transferability를 더 엄격하게 설명한다</h3>
-          <p>simulation-only result는 dynamics·sensor·contact·latency 차이를 왜 견딜지 evidence가 필요하다. “나중에 real에서 해보겠다”는 충분하지 않다.</p>
+          <h3 data-bilingual-id="c66">Real robot이 어렵다면 transferability를 더 엄격하게 설명한다</h3>
+          <p data-bilingual-id="c67">simulation-only result는 dynamics·sensor·contact·latency 차이를 왜 견딜지 evidence가 필요하다. “나중에 real에서 해보겠다”는 충분하지 않다.</p>
         </div>
         <div class="lesson">
-          <h3>Generalization claim의 축을 정확히 쓴다</h3>
-          <p>새 object인지, 새 language인지, 새 task인지, 새 embodiment인지 구분하지 않으면 “generalist”라는 말이 너무 쉽게 커진다.</p>
+          <h3 data-bilingual-id="c68">Generalization claim의 축을 정확히 쓴다</h3>
+          <p data-bilingual-id="c69">새 object인지, 새 language인지, 새 task인지, 새 embodiment인지 구분하지 않으면 “generalist”라는 말이 너무 쉽게 커진다.</p>
         </div>
         <div class="lesson">
-          <h3>Limitations section을 방어적으로 쓰지 않는다</h3>
-          <p>failure mode와 limiting assumption을 정확히 쓰면 후속 연구의 benchmark가 된다. CoRL 2026이 이를 mandatory로 만든 이유와도 맞닿아 있다.</p>
+          <h3 data-bilingual-id="c70">Limitations section을 방어적으로 쓰지 않는다</h3>
+          <p data-bilingual-id="c71">failure mode와 limiting assumption을 정확히 쓰면 후속 연구의 benchmark가 된다. CoRL 2026이 이를 mandatory로 만든 이유와도 맞닿아 있다.</p>
         </div>
       </div>
     </div>
@@ -758,24 +772,24 @@ a{color:inherit}
   <div class="three-tests">
     <div class="test-card">
       <h3>Test 1 · Robotics Relevance</h3>
-      <p>robot이 아니어도 동일하게 성립하는 문제인가? 그렇다면 CoRL에서 왜 필요한지 더 강한 연결이 필요하다.</p>
+      <p data-bilingual-id="c72">robot이 아니어도 동일하게 성립하는 문제인가? 그렇다면 CoRL에서 왜 필요한지 더 강한 연결이 필요하다.</p>
     </div>
     <div class="test-card">
       <h3>Test 2 · Physical Transfer</h3>
-      <p>simulation에서만 보인 효과가 sensor·contact·latency·dynamics가 달라져도 남을 이유가 설명되는가?</p>
+      <p data-bilingual-id="c73">simulation에서만 보인 효과가 sensor·contact·latency·dynamics가 달라져도 남을 이유가 설명되는가?</p>
     </div>
     <div class="test-card">
       <h3>Test 3 · Generalization Axis</h3>
-      <p>“generalization”이 task·object·scene·language·user·embodiment 중 정확히 무엇을 뜻하는지 실험과 문장이 일치하는가?</p>
+      <p data-bilingual-id="c74">“generalization”이 task·object·scene·language·user·embodiment 중 정확히 무엇을 뜻하는지 실험과 문장이 일치하는가?</p>
     </div>
   </div>
 
   <div class="final">
-    <div class="big">
+    <div class="big" data-bilingual-id="c75">
       가장 간결하게 말하면, <strong>CoRL은 “learning algorithm을 위한 robotics benchmark”보다
       “robotics가 learning에게 던지는 어려운 질문”을 모으는 conference</strong>에 가깝다.
     </div>
-    <div class="small">
+    <div class="small" data-bilingual-id="c76">
       그래서 robot foundation model처럼 scale이 큰 연구와 ReSkin 같은 tactile hardware,
       Lyapunov-barrier safety, deformable-object benchmark, quadruped locomotion이 같은 venue 안에서 자연스럽게 공존한다.
     </div>
@@ -791,12 +805,12 @@ a{color:inherit}
   <div class="page-title-row">
     <div>
       <div class="eyebrow">Representative CoRL Papers · Diversity-Oriented Selection</div>
-      <h2>대표 논문으로 보는 CoRL의 robot-learning 스펙트럼</h2>
+      <h2 data-bilingual-id="c77">대표 논문으로 보는 CoRL의 robot-learning 스펙트럼</h2>
     </div>
     <div class="num">04</div>
   </div>
 
-  <div class="atlas-intro">
+  <div class="atlas-intro" data-bilingual-id="c78">
     이 페이지는 citation 순위를 그대로 옮긴 목록이 아니다.
     <strong>RoboPaper Atlas 기준 100회 이상 인용된 CoRL 논문</strong>을 후보군으로 두고,
     그중 <strong>서로 다른 robot-learning problem과 embodiment를 최대한 넓게 보여주는 연구</strong>를 골랐다.
@@ -808,7 +822,7 @@ a{color:inherit}
     <div>
       <div class="cta-kicker">Interactive source · explore the full CoRL corpus</div>
       <div class="cta-title">RoboPaper Atlas · CoRL Explorer</div>
-      <div class="cta-sub">CoRL 전체 논문을 연도 · citation · 저자 · 제목으로 직접 탐색하고 정렬할 수 있다.</div>
+      <div class="cta-sub" data-bilingual-id="c79">CoRL 전체 논문을 연도 · citation · 저자 · 제목으로 직접 탐색하고 정렬할 수 있다.</div>
     </div>
     <div class="cta-action">OPEN EXPLORER ↗<span>gisbi-kim.github.io/robopaper-atlas/explorer.html?v=corl</span></div>
   </a>
@@ -825,7 +839,7 @@ a{color:inherit}
     <div>
       <div class="paper-title">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</div>
       <div class="paper-meta">Brianna Zitkovich · Tianhe Yu · Sichun Xu · Peng Xu · Ted Xiao · et al.</div>
-      <div class="paper-desc">
+      <div class="paper-desc" data-bilingual-id="c80">
         Internet-scale vision-language pretraining과 robot trajectory data를 하나의 end-to-end model에 결합해
         visual observation에서 직접 robot action token을 생성하고, web knowledge가 physical control의 generalization과 semantic reasoning으로 이어질 수 있음을 보였다.
         CoRL이 robot learning의 scale과 foundation-model 시대를 받아들인 상징적 논문이다.
@@ -842,7 +856,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Language Grounding · Planning · 2022</div><div class="citecount">3,519 citations</div></div>
         <div class="title">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</div>
         <div class="authors">Brian Ichter · Anthony Brohan · Yevgen Chebotar · Chelsea Finn · et al.</div>
-        <div class="desc">LLM의 semantic task knowledge를 robot skill의 affordance/value와 결합해 “말이 되는 계획”을 “실제로 가능한 행동”으로 grounding한 SayCan 계열의 landmark.</div>
+        <div class="desc" data-bilingual-id="c81">LLM의 semantic task knowledge를 robot skill의 affordance/value와 결합해 “말이 되는 계획”을 “실제로 가능한 행동”으로 grounding한 SayCan 계열의 landmark.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v164/wang22b.html">
@@ -850,7 +864,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">3-D Perception · Autonomous Driving · 2021</div><div class="citecount">1,149 citations</div></div>
         <div class="title">DETR3D: 3D Object Detection from Multi-view Images via 3D-to-2D Queries</div>
         <div class="authors">Yue Wang · Vitor Guizilini · Tianyuan Zhang · Yilun Wang · Hang Zhao · Justin Solomon</div>
-        <div class="desc">3-D object queries를 여러 camera view의 2-D feature와 연결해 multi-camera 3-D detection을 end-to-end set prediction으로 푼 perception landmark.</div>
+        <div class="desc" data-bilingual-id="c82">3-D object queries를 여러 camera view의 2-D feature와 연결해 multi-camera 3-D detection을 end-to-end set prediction으로 푼 perception landmark.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v164/rudin22a.html">
@@ -858,7 +872,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Legged RL · Massive Parallelism · 2021</div><div class="citecount">1,041 citations</div></div>
         <div class="title">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</div>
         <div class="authors">Nikita Rudin · David Hoeller · Philipp Reist · Marco Hutter</div>
-        <div class="desc">단일 GPU에서 대규모 parallel simulation을 활용해 quadruped locomotion policy training 시간을 획기적으로 줄이고 실제 robot task로 연결한 대표 legged-learning 연구.</div>
+        <div class="desc" data-bilingual-id="c83">단일 GPU에서 대규모 parallel simulation을 활용해 quadruped locomotion policy training 시간을 획기적으로 줄이고 실제 robot task로 연결한 대표 legged-learning 연구.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v164/shridhar22a.html">
@@ -866,7 +880,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Language Manipulation · 2021</div><div class="citecount">984 citations</div></div>
         <div class="title">CLIPort: What and Where Pathways for Robotic Manipulation</div>
         <div class="authors">Mohit Shridhar · Lucas Manuelli · Dieter Fox</div>
-        <div class="desc">CLIP의 semantic “what”과 Transporter의 spatial “where”를 결합해 language-conditioned pick-and-place를 semantic understanding과 pixel-level precision으로 분리했다.</div>
+        <div class="desc" data-bilingual-id="c84">CLIP의 semantic “what”과 Transporter의 spatial “where”를 결합해 language-conditioned pick-and-place를 semantic understanding과 pixel-level precision으로 분리했다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v205/nair23a.html">
@@ -874,7 +888,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Representation Learning · 2022</div><div class="citecount">960 citations</div></div>
         <div class="title">R3M: A Universal Visual Representation for Robot Manipulation</div>
         <div class="authors">Suraj Nair · Aravind Rajeswaran · Vikash Kumar · Chelsea Finn · Abhinav Gupta</div>
-        <div class="desc">diverse human video에서 visual representation을 pretrain하고 frozen perception module로 재사용해 적은 robot data로 downstream manipulation을 학습하는 방향을 강화했다.</div>
+        <div class="desc" data-bilingual-id="c85">diverse human video에서 visual representation을 pretrain하고 frozen perception module로 재사용해 적은 robot data로 downstream manipulation을 학습하는 방향을 강화했다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v155/zhao21b.html">
@@ -882,7 +896,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Motion Forecasting · Driving · 2020</div><div class="citecount">739 citations</div></div>
         <div class="title">TNT: Target-Driven Trajectory Prediction</div>
         <div class="authors">Hang Zhao · Jiyang Gao · Tian Lan · Chen Sun · et al.</div>
-        <div class="desc">future trajectory를 직접 회귀하기보다 feasible target endpoint를 먼저 예측하고 trajectory를 생성·score하는 구조로 autonomous-driving motion forecasting의 대표 baseline이 됐다.</div>
+        <div class="desc" data-bilingual-id="c86">future trajectory를 직접 회귀하기보다 feasible target endpoint를 먼저 예측하고 trajectory를 생성·score하는 구조로 autonomous-driving motion forecasting의 대표 baseline이 됐다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v205/wu23c.html">
@@ -890,7 +904,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">World Models · Physical Robot Learning · 2022</div><div class="citecount">550 citations</div></div>
         <div class="title">DayDreamer: World Models for Physical Robot Learning</div>
         <div class="authors">Philipp Wu · Alejandro Escontrela · Danijar Hafner · Pieter Abbeel · Ken Goldberg</div>
-        <div class="desc">learned world model 안의 imagination으로 data-efficient policy learning을 수행해 simulator 없이도 실제 robot에서 locomotion·manipulation·navigation을 학습할 수 있음을 보였다.</div>
+        <div class="desc" data-bilingual-id="c87">learned world model 안의 imagination으로 data-efficient policy learning을 수행해 simulator 없이도 실제 robot에서 locomotion·manipulation·navigation을 학습할 수 있음을 보였다.</div>
       </a>
 
     </div>
@@ -902,7 +916,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Cooperative Perception · Multi-Agent · 2022</div><div class="citecount">409 citations</div></div>
         <div class="title">CoBEVT: Cooperative Bird's Eye View Semantic Segmentation with Sparse Transformers</div>
         <div class="authors">Runsheng Xu · Zhengzhong Tu · Hao Xiang · Wei Shao · Bolei Zhou · Jiaqi Ma</div>
-        <div class="desc">multi-view·multi-agent camera feature를 sparse transformer attention으로 fusion해 connected vehicles의 cooperative BEV perception을 학습 문제로 정식화했다.</div>
+        <div class="desc" data-bilingual-id="c88">multi-view·multi-agent camera feature를 sparse transformer attention으로 fusion해 connected vehicles의 cooperative BEV perception을 학습 문제로 정식화했다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v229/ren23a.html">
@@ -910,7 +924,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Uncertainty · Human Help · LLM Planning · 2023</div><div class="citecount">408 citations</div></div>
         <div class="title">Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners</div>
         <div class="authors">Allen Z. Ren · Anushri Dixit · Alexandra Bodrova · Sumeet Singh · et al.</div>
-        <div class="desc">LLM planner가 자신의 uncertainty를 calibrated하게 판단하고 ambiguous한 상황에서 사람에게 도움을 요청하도록 해 autonomy와 interaction의 경계를 명시적으로 다뤘다.</div>
+        <div class="desc" data-bilingual-id="c89">LLM planner가 자신의 uncertainty를 calibrated하게 판단하고 ambiguous한 상황에서 사람에게 도움을 요청하도록 해 autonomy와 interaction의 경계를 명시적으로 다뤘다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v270/he25b.html">
@@ -918,7 +932,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Humanoid · Teleoperation · Whole-Body Learning · 2024</div><div class="citecount">340 citations</div></div>
         <div class="title">OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning</div>
         <div class="authors">Tairan He · Zhengyi Luo · Xialin He · Wenli Xiao · et al.</div>
-        <div class="desc">human whole-body motion을 humanoid teleoperation과 autonomy 학습으로 연결해 locomotion·manipulation을 하나의 learned whole-body system 안에서 다룬 현대적 humanoid 연구.</div>
+        <div class="desc" data-bilingual-id="c90">human whole-body motion을 humanoid teleoperation과 autonomy 학습으로 연결해 locomotion·manipulation을 하나의 learned whole-body system 안에서 다룬 현대적 humanoid 연구.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v155/lin21a.html">
@@ -926,7 +940,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Deformable Objects · Benchmark · 2020</div><div class="citecount">293 citations</div></div>
         <div class="title">SoftGym: Benchmarking Deep Reinforcement Learning for Deformable Object Manipulation</div>
         <div class="authors">Xingyu Lin · Yufei Wang · Jake Olkin · David Held</div>
-        <div class="desc">cloth·rope·fluid처럼 high-dimensional deformable dynamics를 다루는 simulation benchmark를 만들고 여러 model-free/model-based RL을 비교해 재현 가능한 연구 기반을 제공했다.</div>
+        <div class="desc" data-bilingual-id="c91">cloth·rope·fluid처럼 high-dimensional deformable dynamics를 다루는 simulation benchmark를 만들고 여러 model-free/model-based RL을 비교해 재현 가능한 연구 기반을 제공했다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v164/dawson22a.html">
@@ -934,7 +948,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Safety · Nonlinear Control · 2021</div><div class="citecount">240 citations</div></div>
         <div class="title">Safe Nonlinear Control Using Robust Neural Lyapunov-Barrier Functions</div>
         <div class="authors">Charles Dawson · Zengyi Qin · Sicun Gao · Chuchu Fan</div>
-        <div class="desc">neural Lyapunov/barrier function을 학습해 nonlinear·uncertain dynamics에서도 stability와 safety certificate를 control policy와 함께 다루는 learning-control bridge.</div>
+        <div class="desc" data-bilingual-id="c92">neural Lyapunov/barrier function을 학습해 nonlinear·uncertain dynamics에서도 stability와 safety certificate를 control policy와 함께 다루는 learning-control bridge.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v155/song21a.html">
@@ -942,7 +956,7 @@ a{color:inherit}
         <div class="topline"><div class="tag">Aerial Robotics · Simulator · 2020</div><div class="citecount">248 citations</div></div>
         <div class="title">Flightmare: A Flexible Quadrotor Simulator</div>
         <div class="authors">Yunlong Song · Selim Naji · Elia Kaufmann · Antonio Loquercio · Davide Scaramuzza</div>
-        <div class="desc">고속 dynamics simulation과 configurable photorealistic rendering을 분리·결합할 수 있게 해 aerial robot learning의 large-scale training과 visual control 연구를 지원했다.</div>
+        <div class="desc" data-bilingual-id="c93">고속 dynamics simulation과 configurable photorealistic rendering을 분리·결합할 수 있게 해 aerial robot learning의 large-scale training과 visual control 연구를 지원했다.</div>
       </a>
 
       <a class="atlas-paper" href="https://proceedings.mlr.press/v164/bhirangi22a.html">
@@ -950,14 +964,14 @@ a{color:inherit}
         <div class="topline"><div class="tag">Tactile Hardware · Self-Supervision · 2021</div><div class="citecount">109 citations</div></div>
         <div class="title">ReSkin: Versatile, Replaceable, Lasting Tactile Skins</div>
         <div class="authors">Raunaq Bhirangi · Tess Hellebrekers · Carmel Majidi · Abhinav Gupta</div>
-        <div class="desc">magnetic sensing과 self-supervised calibration을 이용해 저비용·교체 가능·장기 사용 가능한 tactile skin을 만들어 learning-friendly sensor hardware 자체를 contribution으로 제시했다.</div>
+        <div class="desc" data-bilingual-id="c94">magnetic sensing과 self-supervised calibration을 이용해 저비용·교체 가능·장기 사용 가능한 tactile skin을 만들어 learning-friendly sensor hardware 자체를 contribution으로 제시했다.</div>
       </a>
 
     </div>
   </div>
 
   <div class="atlas-foot">
-    <div>
+    <div data-bilingual-id="c95">
       <strong>Selection rule.</strong> RoboPaper Atlas · Semantic Scholar citation snapshot as of 2026-08-16.
       이 페이지는 <strong>citation ≥ 100</strong>을 최소 영향력 기준으로 사용한 뒤,
       citation 순위가 아니라 <strong>robot-learning problem · embodiment · research-form diversity</strong>를 우선해 15편을 골랐다.
@@ -966,7 +980,7 @@ a{color:inherit}
   </div>
 
   <div class="sources">
-    <div class="label">Sources & data</div>
+    <div class="label">Sources &amp; data</div>
     <ol>
       <li>CoRL 2026 official Call for Papers / Instructions for Authors — robotics focus, single-track identity, page limits, Limitations section and review policies.</li>
       <li>CoRL official history / past conference sites — 2017 origin, annual venue history, PMLR proceedings and 2024–26 conference development.</li>
@@ -979,5 +993,53 @@ a{color:inherit}
 <div class="pageno">04 / 04</div>
 </section>
 
-</body>
+<script>(() => {
+  const copy = {"c0":{"ko":"\n    <strong>Conference on Robot Learning</strong><br>\n    machine learning을 robot에 “적용”하는 데서 끝나지 않고, learning이 perception·action·interaction·embodiment를 실제로 어떻게 바꾸는지를 집중적으로 다루는 selective single-track conference\n  ","en":"<strong>Conference on Robot Learning</strong><br>\n    A selective single-track conference that does not end with “applying” machine learning to robots but focuses on how learning actually changes perception, action, interaction, and embodiment."},"c1":{"ko":"\n      CoRL을 단순히 <strong>“robotics 논문이 많이 나오는 ML conference”</strong>라고 이해하면 핵심을 놓치게 된다.\n      CoRL는 처음부터 <strong>robotics와 machine learning 두 community를 같은 문제 위에서 만나게 하기 위해</strong> 만들어졌다.\n      학습 방법 자체보다, 그 방법이 robot의 sensing·decision·control·data·embodiment와 어떻게 맞물리는지가 중요하다.\n    ","en":"If you understand CoRL simply as <strong>“an ML conference with many robotics papers”</strong>, you will miss the point.\n      CoRL was created from the beginning to bring the two communities of robotics and machine learning together on the same problem.\n      More important than the learning method itself is how the method meshes with the robot's sensing·decision·control·data·embodiment."},"c2":{"ko":"\n      2026 CFP는 CoRL을 <strong>selective, single-track international conference</strong>라고 명시한다.\n      또한 submission은 core robotics problem을 중심으로 해야 하며, 제안한 model·algorithm·dataset·benchmark가 robotics에 왜 의미 있는지를 보여야 한다.\n      robotics focus가 없는 논문은 full review 없이 반환될 수 있다.\n    ","en":"The 2026 CFP specifies CoRL as a <strong>selective, single-track international conference</strong>.\n      Additionally, the submission must focus on the core robotics problem and show why the proposed model·algorithm·dataset·benchmark is meaningful to robotics.\n      Papers without a robotics focus may be returned without full review."},"c3":{"ko":"<b>Since 2017</b><span>Mountain View에서 시작한 robot-learning 전문 annual conference</span>","en":"<b>Since 2017</b><span>An annual conference specializing in robot-learning started by Mountain View</span>"},"c4":{"ko":"<b>Single Track</b><span>robot learning의 서로 다른 문제를 같은 technical conversation 안에 둠</span>","en":"<b>Single Track</b><span>Putting different problems in robot learning into the same technical conversation</span>"},"c5":{"ko":"<b>8 Pages</b><span>CoRL 2026 initial submission main text · camera-ready는 9쪽 허용</span>","en":"<b>8 Pages</b><span>CoRL 2026 initial submission main text · Camera-ready allows 9 pages</span>"},"c6":{"ko":"<b>PMLR + OpenReview</b><span>archival proceedings + 공개 가능한 review ecosystem</span>","en":"<b>PMLR + OpenReview</b><span>archival proceedings + open review ecosystem</span>"},"c7":{"ko":"CoRL은 “learning”보다 “robot learning”을 본다","en":"CoRL looks at “robot learning” rather than “learning”"},"c8":{"ko":"Learning method가 아니라 robot capability가 출발점","en":"The starting point is robot capability, not learning method"},"c9":{"ko":"\n          RL·imitation·foundation model·world model·self-supervision 같은 방법론은 모두 환영되지만,\n          논문의 중심 질문은 <strong>robot이 무엇을 더 잘 인지·학습·조작·이동·상호작용하게 되는가</strong>여야 한다.\n          일반 ML benchmark의 성능 향상을 robot dataset으로 보여주는 것만으로는 CoRL의 목적과 충분히 맞지 않을 수 있다.\n        ","en":"Methodologies such as RL·imitation·foundation model·world model·self-supervision are all welcome,\n          The central question of the paper should be <strong>What will robots be able to perceive, learn, manipulate, move, and interact with better</strong>?\n          Just showing the performance improvement of a general ML benchmark using a robot dataset may not be sufficient for the purpose of CoRL."},"c10":{"ko":"Simulation을 허용하지만 embodiment를 잊으면 안 된다","en":"Simulation is allowed, but embodiment must not be forgotten."},"c11":{"ko":"\n          2026 CFP는 real-robot experiment를 권장하며,\n          simulation experiment라면 <strong>실제 robot으로 transfer될 수 있다는 설득력 있는 evidence</strong>를 요구한다.\n          즉, simulation 자체가 문제가 아니라 dynamics·contact·sensor·action·data collection이라는 physical reality를 어떻게 다루는지가 중요하다.\n        ","en":"The 2026 CFP recommends real-robot experiments,\n          If it is a simulation experiment, <strong>convincing evidence is required that it can be transferred to an actual robot</strong>.\n          In other words, the problem is not the simulation itself, but how to deal with the physical reality of dynamics, contact, sensor, action, and data collection."},"c12":{"ko":"Robot learning이라는 한 축 안에서도 상당히 넓다","en":"Even within the single axis of robot learning, it is quite broad."},"c13":{"ko":"2026 CFP의<br>가장 중요한 기준","en":"2026 CFP<br>Most Important Criteria"},"c14":{"ko":"\n        <b>“Submissions should focus on a core robotics problem.”</b>\n        그리고 모든 submission은 limiting assumptions·failure modes·experimental limitations를 명시한\n        <b>Limitations section</b>을 반드시 포함해야 한다.\n        learning result가 어디까지 유효하고 어디서 깨지는지까지 연구 결과의 일부로 보는 문화다.\n      ","en":"<b>“Submissions should focus on a core robotics problem.”</b>\n        And all submissions specify limiting assumptions, failure modes, and experimental limitations.\n        <b>Limitations section</b> must be included.\n        It is a culture that views the extent to which learning results are valid and where they are broken as part of the research results."},"c15":{"ko":"robot body, action space, contact, sensor, dynamics가 generic ML problem을 robotics problem으로 바꾼다.","en":"Robot body, action space, contact, sensor, and dynamics transform a generic ML problem into a robotics problem."},"c16":{"ko":"누가 어떻게 demonstration을 모으고, teleoperate하고, simulate하고, scale하는지가 algorithm만큼 중요하다.","en":"Who gathers, teleoperates, simulates, and scales the demonstration is as important as the algorithm."},"c17":{"ko":"새 image가 아니라 새 object·task·scene·language·embodiment에서 행동이 유지되는지를 묻는다.","en":"It asks whether the behavior is maintained in the new object·task·scene·language·embodiment, not in the new image."},"c18":{"ko":"2017년부터 10년 — robot learning이 독립 community가 된 과정","en":"10 years since 2017 — How robot learning became an independent community"},"c19":{"ko":"<strong>첫 CoRL이 Mountain View에서 개최.</strong> Ken Goldberg·Sergey Levine·Vincent Vanhoucke가 General Co-Chairs를 맡았고, IFRR의 조직 지원과 PMLR publication을 통해 robotics × ML의 독립 conference가 출범했다.","en":"<strong>The first CoRL was held in Mountain View.</strong> Ken Goldberg, Sergey Levine, and Vincent Vanhoucke served as General Co-Chairs, and an independent conference on robotics × ML was launched through IFRR's organizational support and PMLR publication."},"c20":{"ko":"<strong>Zurich → Osaka</strong>로 이어지며 빠르게 국제화된다. 2019 공식 소개는 첫 두 edition에 약 350명의 robotics·ML 연구자가 모였다고 기록한다.","en":"It continues from <strong>Zurich → Osaka</strong> and quickly becomes international. The 2019 official introduction records that approximately 350 robotics/ML researchers gathered for the first two editions."},"c21":{"ko":"<strong>Boston → London → Auckland.</strong> deep RL·imitation·representation learning이 manipulation과 locomotion을 넘어 navigation·autonomous driving·safety·simulation으로 확장된다.","en":"<strong>Boston → London → Auckland.</strong> Deep RL·imitation·representation learning extends beyond manipulation and locomotion to navigation·autonomous driving·safety·simulation."},"c22":{"ko":"<strong>Atlanta.</strong> RT-2, VoxPoser, SayPlan, language-to-reward, uncertainty-aware LLM planning 등 foundation-model 시대의 robot learning이 본격적으로 program의 중심에 들어온다.","en":"<strong>Atlanta.</strong> Robot learning in the foundation-model era, such as RT-2, VoxPoser, SayPlan, language-to-reward, and uncertainty-aware LLM planning, enters the center of the program in earnest."},"c23":{"ko":"<strong>Munich · 8th edition.</strong> 공식 사이트 기준 671 submissions. humanoid whole-body learning, diffusion policy, differentiable simulation, VLM/VLA, generalist policy가 빠르게 증가했다.","en":"<strong>Munich · 8th edition.</strong> 671 submissions based on the official site. Humanoid whole-body learning, diffusion policy, differentiable simulation, VLM/VLA, and generalist policy increased rapidly."},"c24":{"ko":"<strong>Seoul COEX.</strong> Humanoids 2025와 co-location. main oral program이 Manipulation · Perception · Planning/Safety/Robustness · Locomotion · Humanoid/Hardware로 나뉘며 현재 CoRL의 breadth를 잘 보여줬다.","en":"<strong>Seoul COEX.</strong> co-location with Humanoids 2025. The main oral program is divided into Manipulation · Perception · Planning/Safety/Robustness · Locomotion · Humanoid/Hardware, and it clearly shows the current breadth of CoRL."},"c25":{"ko":"<strong>10th Conference on Robot Learning · Austin, Texas · Nov 9–12.</strong> robotics focus, Limitations section, reciprocal reviewing, Gen-AI disclosure 등 review/process 정책을 더 명시적으로 강화했다.","en":"<strong>10th Conference on Robot Learning · Austin, Texas · Nov 9–12.</strong> Review/process policies such as robotics focus, Limitations section, reciprocal reviewing, and Gen-AI disclosure were more explicitly strengthened."},"c26":{"ko":"CoRL과 NeurIPS/ICML/ICLR의 차이는 “난이도”가 아니다","en":"The difference between CoRL and NeurIPS/ICML/ICLR is not “difficulty”"},"c27":{"ko":"\n        generic ML venue에서 robot이 하나의 application domain일 수 있다면,\n        CoRL에서는 <strong>robotics constraint 자체가 learning problem을 정의</strong>하는 경우가 많다.\n      ","en":"If a robot can be an application domain in a generic ML venue,\n        In CoRL, the <strong>robotics constraint itself often defines the learning problem</strong>."},"c28":{"ko":"\n        적은 real data, expensive interaction, embodiment shift, contact dynamics,\n        partial observability, human supervision, safety constraint가\n        method design과 evaluation의 중심으로 들어오는 것이 자연스럽다.\n      ","en":"Less real data, expensive interaction, embodiment shift, contact dynamics,\n        partial observability, human supervision, and safety constraints\n        It is natural to enter the center of method design and evaluation."},"c29":{"ko":"CoRL 2026 review culture에서 눈에 띄는 점","en":"What stands out in CoRL 2026 review culture"},"c30":{"ko":"double-blind OpenReview이며 accepted paper와 reviews는 decision 후 공개·de-anonymize된다.","en":"It is a double-blind OpenReview, and accepted papers and reviews are made public and de-anonymized after the decision."},"c31":{"ko":"accepted paper는 Proceedings of Machine Learning Research(PMLR)에 출판된다.","en":"The accepted paper is published in Proceedings of Machine Learning Research (PMLR)."},"c32":{"ko":"최소 두 명의 reviewer를 목표로 한다.","en":"Aim for at least two reviewers."},"c33":{"ko":"모든 submission은 qualified author 한 명을 reviewer로 지정하는 reciprocal reviewing 원칙이 있다.","en":"All submissions have a reciprocal reviewing principle that designates one qualified author as a reviewer."},"c34":{"ko":"한 author가 3편 이상 제출하면 원칙적으로 reviewer participation이 필요하다.","en":"If an author submits three or more papers, reviewer participation is, in principle, required."},"c35":{"ko":"초기 점수가 일정 기준에 못 미치면 rebuttal 없이 first-round rejection 후보가 될 수 있다.","en":"If the initial score does not meet a certain standard, it can become a candidate for first-round rejection without a rebuttal."},"c36":{"ko":"Single-track이 만드는<br>CoRL의 연구 conversation","en":"CoRL's research conversation created by Single-track"},"c37":{"ko":"\n        manipulation researcher가 locomotion·driving·safe control·VLA 발표를 같은 program에서 보고,\n        ML researcher가 robot hardware와 data-collection constraint를 반복해서 접하게 된다.\n        이 구조 때문에 “내 benchmark에서 이겼다”보다 서로 다른 robot-learning problems 사이에 전달되는 principle이 중요해진다.\n      ","en":"A manipulation researcher watched locomotion·driving·safe control·VLA presentations in the same program,\n        ML researchers repeatedly encounter robot hardware and data-collection constraints.\n        Because of this structure, the principles communicated between different robot-learning problems become more important than “I won my benchmark.”"},"c38":{"ko":"<b>02 · Review</b><span>OpenReview 기반. 최소 2 reviewers를 목표로 하고 AC/SAC가 판단을 조정.</span>","en":"<b>02 · Review</b><span>Based on OpenReview. Aim for at least 2 reviewers, with AC/SAC coordinating judgment.</span>"},"c39":{"ko":"<b>03 · Triage</b><span>weak accept 이상 score가 전혀 없는 paper는 rebuttal 없는 1차 reject 후보가 될 수 있음.</span>","en":"<b>03 · Triage</b><span>Papers with no score above weak accept can be candidates for primary rejection without rebuttal.</span>"},"c40":{"ko":"<b>04 · Rebuttal</b><span>남은 paper는 1-page PDF rebuttal. factual error를 바로잡는 데 집중.</span>","en":"<b>04 · Rebuttal</b><span>The remaining paper is a 1-page PDF rebuttal. Focus on correcting factual errors.</span>"},"c41":{"ko":"<b>05 · Present</b><span>accepted paper는 모두 poster, 일부는 oral spotlight. 최종 논문은 PMLR archival proceedings.</span>","en":"<b>05 · Present</b><span>All accepted papers are posters, some are oral spotlight. The final paper is PMLR archival proceedings.</span>"},"c42":{"ko":"\n      CoRL 2026 workshop CFP는 최근 workshop이 mini-conference처럼 연속 invited talk 중심이 된 흐름을 명시적으로 비판하고,\n      <strong>open problem을 함께 풀고 토론하는 interactive format</strong>으로 돌아가겠다고 선언했다.\n      speaker를 소수로 제한하고 breakout·brainstorming·live demo를 권장하며, 행사 뒤에는 whitepaper나 community report 같은\n      <strong>workshop artifact</strong>도 요구한다. CoRL가 단순 paper-selection venue보다 research community 형성을 중요하게 본다는 좋은 사례다.\n    ","en":"CoRL 2026 workshop CFP explicitly criticized the trend of recent workshops focusing on continuous invited talks like mini-conferences,\n      They declared that they would return to an <strong>interactive format</strong> where open problems are solved and discussed together.\n      Speakers are limited to a small number, breakouts, brainstorming, and live demos are encouraged, and after the event, a whitepaper or community report is provided.\n      <strong>workshop artifact</strong> is also required. This is a good example of how CoRL values ​​the formation of a research community rather than a simple paper-selection venue."},"c43":{"ko":"무엇이 “CoRL다운 논문”을 만드는가","en":"What makes a “CoRL-like paper”?"},"c44":{"ko":"\n      CoRL다운 paper는 <strong>최신 ML method를 robot benchmark에 적용한 논문</strong>보다,\n      robot learning의 병목 때문에 새로운 learning formulation·data strategy·representation·evaluation이 필요해진 논문에 가깝다.\n    ","en":"CoRL download papers are better than <strong>papers that apply the latest ML method to robot benchmark</strong>.\n      It is close to a paper that requires new learning formulation, data strategy, representation, and evaluation due to the bottleneck of robot learning."},"c45":{"ko":"\n      learning은 목적이 아니라 robot capability를 만드는 수단이다.\n      결국 좋은 CoRL paper는 “이 model이 새롭다”와 함께 “이 robot problem은 이제 이전과 다르게 풀린다”를 보여줘야 한다.\n    ","en":"Learning is not a goal but a means to create robot capabilities.\n      Ultimately, a good CoRL paper should show “this model is new” and “this robot problem is now solved differently than before.”"},"c46":{"ko":"관점","en":"perspective"},"c47":{"ko":"새 architecture를 robotics dataset에서 평가","en":"Evaluating new architectures on a robotics dataset"},"c48":{"ko":"robot의 interaction·embodiment·data·safety 병목이 learning problem을 정의","en":"The robot’s interaction·embodiment·data·safety bottleneck defines the learning problem."},"c49":{"ko":"new task · object · scene · instruction · user · embodiment · dynamics로 확장","en":"Expanded to new task · object · scene · instruction · user · embodiment · dynamics"},"c50":{"ko":"dataset이 주어진 뒤 model design을 최적화","en":"Optimize model design after given dataset"},"c51":{"ko":"어떤 data를 어떻게 모으고 재사용·합성·teleoperate할지 자체가 contribution","en":"How to collect, reuse, synthesize, and teleoperate data is its own contribution."},"c52":{"ko":"offline metric과 benchmark leaderboard","en":"offline metrics and benchmark leaderboard"},"c53":{"ko":"task success · real interaction · transfer · failure · intervention까지 robotics consequence 측정","en":"Measuring robotics consequences including task success, real interaction, transfer, failure, and intervention"},"c54":{"ko":"simulation result 자체가 충분한 algorithm test","en":"The simulation result itself is a sufficient algorithm test"},"c55":{"ko":"physical robot에 왜 옮겨갈지 또는 어떤 reality gap을 다루는지 설득","en":"Convince why to move to physical robots or what reality gap to address"},"c56":{"ko":"discussion 마지막에 간략히 기술","en":"Briefly describe at the end of discussion"},"c57":{"ko":"2026 기준 mandatory section — limiting assumption과 failure mode를 명시적으로 연구 결과에 포함","en":"As of 2026, mandatory section — limiting assumption and failure mode are explicitly included in the research results."},"c58":{"ko":"\n        “최신 transformer backbone을 robot dataset에 적용해 기존 model 대비 평균 accuracy를 개선했다.”\n      ","en":"“By applying the latest transformer backbone to the robot dataset, we improved the average accuracy compared to the existing model.”"},"c59":{"ko":"\n        결과가 좋아도 robot action, data collection, embodiment, downstream task와 연결되지 않으면\n        왜 CoRL에서 다뤄야 하는지가 약해질 수 있다.\n      ","en":"Even if the results are good, if they are not connected to robot action, data collection, embodiment, and downstream tasks,\n        The reason why it should be addressed in CoRL may be weakened."},"c60":{"ko":"\n        “real robot data가 적고 task가 계속 바뀌는 문제를 해결하기 위해 representation/data/policy를 새롭게 설계하고,\n        unseen task와 physical execution에서 generalization을 검증한다.”\n      ","en":"“To solve the problem of small real robot data and constantly changing tasks, we redesigned representation/data/policy,\n        Generalization is verified in unseen tasks and physical execution.”"},"c61":{"ko":"\n        RT-2, R3M, DayDreamer, ReSkin처럼 learning contribution이 robot system의 data regime·sensor·action과 직접 맞물리는 사례가 좋은 예다.\n      ","en":"Good examples are cases where learning contribution is directly linked to the data regime·sensor·action of the robot system, such as RT-2, R3M, DayDreamer, and ReSkin."},"c62":{"ko":"“robotics focus”를 introduction 첫 문단에서 증명한다","en":"“Robotics focus” is demonstrated in the first paragraph of the introduction"},"c63":{"ko":"method를 먼저 소개하지 말고, 어떤 physical/interactive constraint 때문에 기존 learning approach가 부족한지 보여준다.","en":"Rather than introducing the method first, show which physical/interactive constraints make the existing learning approach insufficient."},"c64":{"ko":"Data engine을 method의 부록처럼 다루지 않는다","en":"Do not treat the data engine like an appendix to the method"},"c65":{"ko":"demonstration source, teleoperation, synthetic data, replay, pretraining corpus가 policy behavior를 결정한다. 데이터 설계도 contribution일 수 있다.","en":"Demonstration source, teleoperation, synthetic data, replay, and pretraining corpus determine policy behavior. Data design can also be a contribution."},"c66":{"ko":"Real robot이 어렵다면 transferability를 더 엄격하게 설명한다","en":"If real-robot experiments are difficult, justify transferability more rigorously."},"c67":{"ko":"simulation-only result는 dynamics·sensor·contact·latency 차이를 왜 견딜지 evidence가 필요하다. “나중에 real에서 해보겠다”는 충분하지 않다.","en":"Simulation-only results require evidence as to why they can withstand differences in dynamics, sensor, contact, and latency. “I will try it in real later” is not enough."},"c68":{"ko":"Generalization claim의 축을 정확히 쓴다","en":"Write the axis of the generalization claim accurately."},"c69":{"ko":"새 object인지, 새 language인지, 새 task인지, 새 embodiment인지 구분하지 않으면 “generalist”라는 말이 너무 쉽게 커진다.","en":"If you do not distinguish between a new object, a new language, a new task, or a new embodiment, the term “generalist” can easily become too big."},"c70":{"ko":"Limitations section을 방어적으로 쓰지 않는다","en":"Do not use the Limitations section defensively"},"c71":{"ko":"failure mode와 limiting assumption을 정확히 쓰면 후속 연구의 benchmark가 된다. CoRL 2026이 이를 mandatory로 만든 이유와도 맞닿아 있다.","en":"If the failure mode and limiting assumption are used accurately, they become a benchmark for subsequent research. This is also in line with the reason why CoRL 2026 made this mandatory."},"c72":{"ko":"robot이 아니어도 동일하게 성립하는 문제인가? 그렇다면 CoRL에서 왜 필요한지 더 강한 연결이 필요하다.","en":"Is this the same problem even if you are not a robot? So why is it needed in CoRL? Stronger connections are needed."},"c73":{"ko":"simulation에서만 보인 효과가 sensor·contact·latency·dynamics가 달라져도 남을 이유가 설명되는가?","en":"Does this explain why the effects seen only in simulation remain even when sensor·contact·latency·dynamics are changed?"},"c74":{"ko":"“generalization”이 task·object·scene·language·user·embodiment 중 정확히 무엇을 뜻하는지 실험과 문장이 일치하는가?","en":"Does the experiment and sentence match what exactly “generalization” means among task·object·scene·language·user·embodiment?"},"c75":{"ko":"\n      가장 간결하게 말하면, <strong>CoRL은 “learning algorithm을 위한 robotics benchmark”보다\n      “robotics가 learning에게 던지는 어려운 질문”을 모으는 conference</strong>에 가깝다.\n    ","en":"Put simply, <strong>CoRL is more than “robotics benchmarks for learning algorithms.”</strong>\n      It is a conference that gathers the difficult questions robotics poses to machine learning."},"c76":{"ko":"\n      그래서 robot foundation model처럼 scale이 큰 연구와 ReSkin 같은 tactile hardware,\n      Lyapunov-barrier safety, deformable-object benchmark, quadruped locomotion이 같은 venue 안에서 자연스럽게 공존한다.\n    ","en":"So, large-scale research like a robot foundation model and tactile hardware like ReSkin,\n      Lyapunov-barrier safety, deformable-object benchmark, and quadruped locomotion coexist naturally within the same venue."},"c77":{"ko":"대표 논문으로 보는 CoRL의 robot-learning 스펙트럼","en":"CoRL’s robot-learning spectrum viewed through representative papers"},"c78":{"ko":"\n    이 페이지는 citation 순위를 그대로 옮긴 목록이 아니다.\n    <strong>RoboPaper Atlas 기준 100회 이상 인용된 CoRL 논문</strong>을 후보군으로 두고,\n    그중 <strong>서로 다른 robot-learning problem과 embodiment를 최대한 넓게 보여주는 연구</strong>를 골랐다.\n    VLA·language grounding·3-D perception·legged RL·manipulation·representation learning·autonomous driving·world models·cooperative perception·uncertainty/HRI·humanoid·deformable objects·safe control·aerial simulation·tactile hardware까지 CoRL의 폭을 보여주는 것이 목적이다.\n    <span class=\"selection-rule\">100+ citations · diversity first</span>\n  ","en":"This page is not a list of citation rankings.\n    <strong>CoRL papers that have been cited more than 100 times according to the RoboPaper Atlas</strong> are selected as candidates.\n    Among them, we selected <strong>studies that showed different robot-learning problems and embodiments as widely as possible</strong>.\n    The purpose is to show the breadth of CoRL, including VLA·language grounding·3-D perception·legged RL·manipulation·representation learning·autonomous driving·world models·cooperative perception·uncertainty/HRI·humanoid·deformable objects·safe control·aerial simulation·tactile hardware.\n    <span class=\"selection-rule\">100+ citations · diversity first</span>"},"c79":{"ko":"CoRL 전체 논문을 연도 · citation · 저자 · 제목으로 직접 탐색하고 정렬할 수 있다.","en":"You can directly search and sort CoRL's entire papers by year, citation, author, and title."},"c80":{"ko":"\n        Internet-scale vision-language pretraining과 robot trajectory data를 하나의 end-to-end model에 결합해\n        visual observation에서 직접 robot action token을 생성하고, web knowledge가 physical control의 generalization과 semantic reasoning으로 이어질 수 있음을 보였다.\n        CoRL이 robot learning의 scale과 foundation-model 시대를 받아들인 상징적 논문이다.\n      ","en":"Combining internet-scale vision-language pretraining and robot trajectory data into one end-to-end model\n        We generated robot action tokens directly from visual observation and showed that web knowledge can lead to generalization of physical control and semantic reasoning.\n        This is a symbolic paper in which CoRL embraces the scale and foundation-model era of robot learning."},"c81":{"ko":"LLM의 semantic task knowledge를 robot skill의 affordance/value와 결합해 “말이 되는 계획”을 “실제로 가능한 행동”으로 grounding한 SayCan 계열의 landmark.","en":"A landmark in the SayCan family that combines the semantic task knowledge of LLM with the affordance/value of robot skills to ground “plans that make sense” into “actions that are actually possible.”"},"c82":{"ko":"3-D object queries를 여러 camera view의 2-D feature와 연결해 multi-camera 3-D detection을 end-to-end set prediction으로 푼 perception landmark.","en":"Perception landmark, which solves multi-camera 3-D detection with end-to-end set prediction by connecting 3-D object queries with 2-D features of multiple camera views."},"c83":{"ko":"단일 GPU에서 대규모 parallel simulation을 활용해 quadruped locomotion policy training 시간을 획기적으로 줄이고 실제 robot task로 연결한 대표 legged-learning 연구.","en":"A representative legged-learning study that dramatically reduces quadruped locomotion policy training time by utilizing large-scale parallel simulation on a single GPU and connects it to an actual robot task."},"c84":{"ko":"CLIP의 semantic “what”과 Transporter의 spatial “where”를 결합해 language-conditioned pick-and-place를 semantic understanding과 pixel-level precision으로 분리했다.","en":"By combining CLIP's semantic “what” and Transporter's spatial “where”, language-conditioned pick-and-place was separated into semantic understanding and pixel-level precision."},"c85":{"ko":"diverse human video에서 visual representation을 pretrain하고 frozen perception module로 재사용해 적은 robot data로 downstream manipulation을 학습하는 방향을 강화했다.","en":"By pretraining visual representation from diverse human video and reusing it as a frozen perception module, we strengthened the direction of learning downstream manipulation with less robot data."},"c86":{"ko":"future trajectory를 직접 회귀하기보다 feasible target endpoint를 먼저 예측하고 trajectory를 생성·score하는 구조로 autonomous-driving motion forecasting의 대표 baseline이 됐다.","en":"Rather than directly regressing the future trajectory, it has become a representative baseline for autonomous-driving motion forecasting with a structure that predicts the feasible target endpoint first and generates and scores the trajectory."},"c87":{"ko":"learned world model 안의 imagination으로 data-efficient policy learning을 수행해 simulator 없이도 실제 robot에서 locomotion·manipulation·navigation을 학습할 수 있음을 보였다.","en":"It was shown that locomotion, manipulation, and navigation can be learned from an actual robot without a simulator by performing data-efficient policy learning using imagination within the learned world model."},"c88":{"ko":"multi-view·multi-agent camera feature를 sparse transformer attention으로 fusion해 connected vehicles의 cooperative BEV perception을 학습 문제로 정식화했다.","en":"Cooperative BEV perception of connected vehicles was formulated as a learning problem by fusing multi-view·multi-agent camera features with sparse transformer attention."},"c89":{"ko":"LLM planner가 자신의 uncertainty를 calibrated하게 판단하고 ambiguous한 상황에서 사람에게 도움을 요청하도록 해 autonomy와 interaction의 경계를 명시적으로 다뤘다.","en":"The boundary between autonomy and interaction was explicitly addressed by having LLM planners calibrate their own uncertainty and ask for help from others in ambiguous situations."},"c90":{"ko":"human whole-body motion을 humanoid teleoperation과 autonomy 학습으로 연결해 locomotion·manipulation을 하나의 learned whole-body system 안에서 다룬 현대적 humanoid 연구.","en":"Modern humanoid research that connects human whole-body motion with humanoid teleoperation and autonomy learning and deals with locomotion and manipulation within a learned whole-body system."},"c91":{"ko":"cloth·rope·fluid처럼 high-dimensional deformable dynamics를 다루는 simulation benchmark를 만들고 여러 model-free/model-based RL을 비교해 재현 가능한 연구 기반을 제공했다.","en":"We created a simulation benchmark that deals with high-dimensional deformable dynamics such as cloth, rope, and fluid, and provided a reproducible research basis by comparing several model-free/model-based RL."},"c92":{"ko":"neural Lyapunov/barrier function을 학습해 nonlinear·uncertain dynamics에서도 stability와 safety certificate를 control policy와 함께 다루는 learning-control bridge.","en":"A learning-control bridge that learns the neural Lyapunov/barrier function and handles stability and safety certificates with control policy even in nonlinear and uncertain dynamics."},"c93":{"ko":"고속 dynamics simulation과 configurable photorealistic rendering을 분리·결합할 수 있게 해 aerial robot learning의 large-scale training과 visual control 연구를 지원했다.","en":"It supports large-scale training of aerial robot learning and visual control research by enabling the separation and combination of high-speed dynamics simulation and configurable photorealistic rendering."},"c94":{"ko":"magnetic sensing과 self-supervised calibration을 이용해 저비용·교체 가능·장기 사용 가능한 tactile skin을 만들어 learning-friendly sensor hardware 자체를 contribution으로 제시했다.","en":"We created a low-cost, replaceable, and long-term tactile skin using magnetic sensing and self-supervised calibration, and presented the learning-friendly sensor hardware itself as a contribution."},"c95":{"ko":"\n      <strong>Selection rule.</strong> RoboPaper Atlas · Semantic Scholar citation snapshot as of 2026-08-16.\n      이 페이지는 <strong>citation ≥ 100</strong>을 최소 영향력 기준으로 사용한 뒤,\n      citation 순위가 아니라 <strong>robot-learning problem · embodiment · research-form diversity</strong>를 우선해 15편을 골랐다.\n    ","en":"<strong>Selection rule.</strong> RoboPaper Atlas · Semantic Scholar citation snapshot as of 2026-08-16.\n      This page uses <strong>citations ≥ 100</strong> as the minimum influence standard.\n      We selected 15 papers based on priority given to <strong>robot-learning problem · embodiment · research-form diversity</strong> rather than citation ranking."}};
+  const attrs = {};
+  const button = document.querySelector('.language-toggle');
+  const storageKey = 'robotics-venue-guide-language';
+
+  function updateGuideLinks(language) {
+    document.querySelectorAll('a.button.primary').forEach((link) => {
+      try {
+        const url = new URL(link.getAttribute('href'), window.location.href);
+        if (language === 'en') url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        link.setAttribute('href', url.href);
+      } catch (_) {}
+    });
+  }
+
+  function setLanguage(language, updateAddress = true) {
+    const lang = language === 'en' ? 'en' : 'ko';
+    Object.entries(copy).forEach(([id, values]) => {
+      const node = document.querySelector(`[data-bilingual-id="${id}"]`);
+      if (node) node.innerHTML = values[lang];
+    });
+    Object.entries(attrs).forEach(([id, values]) => {
+      const node = document.querySelector(`[data-bilingual-attr-id="${id}"]`);
+      if (node) node.setAttribute(values.name, values[lang]);
+    });
+    document.documentElement.lang = lang;
+    button.textContent = lang === 'ko' ? 'EN' : '한국어';
+    button.setAttribute('aria-label', lang === 'ko' ? 'Switch to English' : '한국어로 전환');
+    button.setAttribute('title', lang === 'ko' ? 'Switch to English' : '한국어로 전환');
+    updateGuideLinks(lang);
+    try { localStorage.setItem(storageKey, lang); } catch (_) {}
+    if (updateAddress) {
+      const url = new URL(window.location.href);
+      if (lang === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  const requested = new URLSearchParams(window.location.search).get('lang');
+  let initial = requested === 'en' ? 'en' : requested === 'ko' ? 'ko' : 'ko';
+  if (!requested) {
+    try { initial = localStorage.getItem(storageKey) === 'en' ? 'en' : 'ko'; } catch (_) {}
+  }
+  button.addEventListener('click', () => setLanguage(document.documentElement.lang === 'ko' ? 'en' : 'ko'));
+  setLanguage(initial, false);
+})();</script></body>
 </html>

@@ -1,6 +1,6 @@
 # CoRL 학생 가이드 (한국어)
 
-Conference on Robot Learning(CoRL)의 정체성, 역사, 연구 범위, 대표 논문과 학생 관점의 투고 판단 기준을 설명하는 한국어 4쪽 가이드입니다.
+Conference on Robot Learning(CoRL)의 정체성, 역사, 연구 범위, 대표 논문과 학생 관점의 투고 판단 기준을 설명하는 한·영 전환형 4쪽 가이드입니다.
 
 ## 공개 사이트
 
@@ -8,7 +8,7 @@ Conference on Robot Learning(CoRL)의 정체성, 역사, 연구 범위, 대표 �
 
 ## 파일
 
-- `index.html`: 인쇄 가능한 A4 4쪽 단일 HTML 가이드
+- `index.html`: 우측 상단 버튼으로 한국어와 영어를 전환할 수 있는 인쇄 가능한 A4 4쪽 단일 HTML 가이드
 - `.nojekyll`: GitHub Pages에서 정적 파일을 그대로 제공하기 위한 설정
 
 ## 출처와 시점
