@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CoRL — Conference on Robot Learning</title>
+<style>
+:root{
+  --ink:#142238; --ink2:#26394f; --muted:#5d6979; --line:#d7dee7;
+  --paper:#ffffff; --soft:#f4f7fa; --blue:#0b5ea8; --navy:#123f68;
+  --deep:#0d2e4c; --green:#2b685e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e9edf2;color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",
+    "Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  width:210mm;height:297mm;margin:10mm auto;background:var(--paper);
+  position:relative;overflow:hidden;box-shadow:0 10px 36px rgba(15,31,50,.10);
+  page-break-after:always;
+}
+.page:last-child{page-break-after:auto}
+.topbar{height:6.5mm;background:linear-gradient(90deg,var(--deep),var(--blue))}
+.inner{padding:10mm 12.5mm 13mm}
+.pageno{
+  position:absolute;right:11mm;bottom:7mm;font-size:6.4pt;color:#8a96a5;
+  letter-spacing:.12em;font-weight:700
+}
+.eyebrow{
+  font-size:7.7pt;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:2.6mm
+}
+h1{margin:0;font-size:28pt;line-height:1.02;letter-spacing:-.045em;font-weight:830}
+h2{margin:0;font-size:15.3pt;line-height:1.16;letter-spacing:-.032em;font-weight:810}
+h3{margin:0;font-size:9.25pt;line-height:1.35;font-weight:800}
+p{margin:0}
+.subtitle{
+  margin-top:3mm;max-width:171mm;font-size:11pt;line-height:1.47;
+  color:#34455b;font-weight:570
+}
+.hero{
+  margin-top:5.4mm;border-left:1.8mm solid var(--blue);padding:1mm 0 1mm 5mm
+}
+.hero .big{font-size:11.65pt;line-height:1.51;font-weight:700;letter-spacing:-.018em}
+.hero .small{margin-top:1.85mm;font-size:7.78pt;line-height:1.45;color:var(--muted)}
+.facts{
+  display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
+  border-radius:3mm;overflow:hidden;margin-top:5.1mm
+}
+.fact{padding:2.7mm 3.1mm;min-height:15.6mm;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;color:var(--navy);font-size:9.8pt;line-height:1.14}
+.fact span{display:block;color:var(--muted);margin-top:.92mm;font-size:6.8pt;line-height:1.25}
+.section{margin-top:5.05mm}
+.section-head{display:flex;justify-content:space-between;gap:6mm;align-items:flex-end;margin-bottom:2.3mm}
+.section-kicker{font-size:6.55pt;color:var(--blue);font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.section-note{font-size:6.2pt;color:#8792a1}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:4.2mm}
+.box{border:1px solid var(--line);border-radius:2.7mm;padding:3.5mm;background:#fff}
+.box.soft{background:var(--soft)}
+.box h3{color:var(--navy);margin-bottom:1.4mm}
+.box p{font-size:7.08pt;line-height:1.42;color:#475568}
+.scope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.scope{background:#f7f9fb;border-top:1.15mm solid #7999b6;padding:2.9mm;min-height:34mm}
+.scope h3{font-size:7.95pt;color:var(--ink2);margin-bottom:1.32mm}
+.scope ul{list-style:none;margin:0;padding:0;font-size:6.58pt;line-height:1.38;color:#4d5a6c}
+.scope li{margin:.49mm 0}
+.scope li::before{content:"— ";color:#7f96aa}
+.rule{
+  margin-top:3.5mm;background:linear-gradient(100deg,#edf5fb,#f8fafc);
+  border:1px solid #cfdeeb;border-radius:3mm;padding:3.3mm 4mm;
+  display:grid;grid-template-columns:31mm 1fr;gap:4mm
+}
+.rule .tag{color:var(--blue);font-size:7.65pt;line-height:1.32;font-weight:820}
+.rule .txt{font-size:7.2pt;line-height:1.4;color:#34495f}
+.rule .txt b{color:#123f68}
+.identity-grid{
+  margin-top:3.5mm;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm
+}
+.identity-card{
+  border-top:1mm solid #8ca8bf;background:#f8fafc;padding:2.75mm 3mm;min-height:24mm
+}
+.identity-card h3{font-size:7.45pt;color:#294862;margin-bottom:1mm}
+.identity-card p{font-size:6.05pt;line-height:1.32;color:#5a6879}
+
+/* Page 2 */
+.page-title-row{display:grid;grid-template-columns:1fr auto;gap:10mm;align-items:end}
+.page-title-row .num{font-size:33pt;font-weight:850;color:#dce6ef;line-height:.8}
+.timeline{margin-top:4.4mm;border-left:1.2mm solid #b7c9d9;padding-left:5mm}
+.event{position:relative;display:grid;grid-template-columns:21mm 1fr;gap:3mm;padding:0 0 2.65mm 0}
+.event:last-child{padding-bottom:0}
+.event:before{
+  content:"";position:absolute;left:-6.75mm;top:1.4mm;width:2.4mm;height:2.4mm;border-radius:50%;
+  background:var(--blue);border:1mm solid #fff;box-shadow:0 0 0 .4mm #b7c9d9
+}
+.year{font-size:8.05pt;font-weight:850;color:var(--blue)}
+.event .txt{font-size:6.8pt;line-height:1.34;color:#465468}
+.event .txt strong{color:#263d56}
+.bridge{
+  margin-top:3.5mm;display:grid;grid-template-columns:.94fr 1.06fr;gap:3.9mm
+}
+.bridge .dark{background:var(--deep);color:#fff;border-radius:3mm;padding:3.4mm}
+.bridge .dark h3{font-size:8.9pt}
+.bridge .dark p{margin-top:1.35mm;font-size:6.62pt;line-height:1.34;color:#dce8f2}
+.bridge .white{border:1px solid var(--line);border-radius:3mm;padding:3.1mm 3.4mm}
+.bridge .white h3{font-size:8.05pt;color:var(--navy)}
+.bridge .white ul{list-style:none;margin:1.1mm 0 0;padding:0}
+.bridge .white li{font-size:6.2pt;line-height:1.27;color:#536174;margin:.42mm 0}
+.bridge .white li::before{content:"• ";color:var(--blue);font-weight:800}
+.currentbox{
+  margin-top:3.2mm;border:1px solid #d7e0e8;border-radius:3mm;overflow:hidden
+}
+.currentbox .head{padding:2.2mm 3.3mm;background:#f0f5f9;font-size:7.65pt;font-weight:800;color:#27465f}
+.currentgrid{display:grid;grid-template-columns:repeat(5,1fr)}
+.currentgrid div{padding:1.9mm 2.1mm;border-right:1px solid var(--line)}
+.currentgrid div:last-child{border-right:0}
+.currentgrid b{display:block;font-size:6.55pt;line-height:1.2;color:#2c465e}
+.currentgrid span{display:block;margin-top:.38mm;font-size:5.05pt;line-height:1.18;color:#6c7888}
+.program-anatomy{
+  margin-top:3.25mm;border:1px solid var(--line);border-radius:3mm;
+  padding:3mm 3.4mm;background:#fafcfd
+}
+.program-anatomy .pa-head{
+  display:grid;grid-template-columns:37mm 1fr;gap:4mm;align-items:start
+}
+.program-anatomy .pa-title{
+  font-size:7.75pt;line-height:1.31;font-weight:820;color:var(--navy)
+}
+.program-anatomy .pa-text{
+  font-size:6.3pt;line-height:1.34;color:#59677a
+}
+.program-tags{margin-top:1.95mm;display:flex;flex-wrap:wrap;gap:1.1mm}
+.program-tags span{
+  padding:.95mm 1.55mm;border:1px solid #ccd9e4;border-radius:99px;background:#f0f5f9;
+  font-size:5.25pt;line-height:1;font-weight:720;color:#415d76
+}
+
+/* Page 3 */
+.matrix{margin-top:3.65mm;border:1px solid var(--line);border-radius:2.5mm;overflow:hidden}
+.row{display:grid;grid-template-columns:34mm 1fr 1fr}
+.row>div{
+  padding:1.75mm 3mm;border-right:1px solid var(--line);border-top:1px solid var(--line);
+  font-size:6.18pt;line-height:1.26;color:#4b596c
+}
+.row>div:last-child{border-right:0}
+.row:first-child>div{border-top:0}
+.row.header>div{background:#f1f5f8;color:#29435b;font-weight:820;font-size:6.48pt}
+.row .label{font-weight:760;color:#344b61;background:#fafbfc}
+.framing{margin-top:2.9mm;display:grid;grid-template-columns:1fr 1fr;gap:3.15mm}
+.frame{border-radius:2.6mm;padding:2.65mm 3.1mm;min-height:33.5mm}
+.frame.ml{background:#f7f7f8;border:1px solid #e0e3e7}
+.frame.corl{background:#edf5fb;border:1px solid #c9ddeb}
+.frame .label{font-size:5.78pt;font-weight:850;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.95mm}
+.frame.ml .label{color:#6a727d}.frame.corl .label{color:var(--blue)}
+.frame .sample{font-size:6.75pt;line-height:1.3;font-weight:690;color:#2d4055}
+.frame .explain{margin-top:.95mm;font-size:5.9pt;line-height:1.25;color:#647184}
+.lessons{margin-top:2.8mm;display:grid;grid-template-columns:1.12fr .88fr;gap:3.75mm}
+.lesson-list{counter-reset:item}
+.lesson{position:relative;padding-left:8mm;margin-bottom:1.48mm}
+.lesson:before{
+  counter-increment:item;content:counter(item,decimal-leading-zero);
+  position:absolute;left:0;top:.1mm;font-size:6.65pt;color:var(--blue);font-weight:850
+}
+.lesson h3{font-size:7pt;color:#2f465d}
+.lesson p{margin-top:.3mm;font-size:5.9pt;line-height:1.25;color:#59677a}
+.submit{
+  background:linear-gradient(155deg,#0d3455,#0b5ea8);color:#fff;border-radius:3mm;padding:3mm
+}
+.submit h3{font-size:8.45pt}
+.submit .big{margin-top:1.9mm;font-size:13.5pt;font-weight:850;line-height:1}
+.submit .big small{display:block;margin-top:.7mm;font-size:5.5pt;font-weight:600;color:#dbeaf6}
+.submit ul{list-style:none;margin:1.85mm 0 0;padding:0}
+.submit li{font-size:5.72pt;line-height:1.27;color:#e7f1f8;margin:.39mm 0}
+.submit li b{color:#fff}
+.final{
+  margin-top:2.65mm;padding:2.55mm 3.7mm;border-left:1.7mm solid var(--blue);background:#f7f9fb
+}
+.final .big{font-size:8.7pt;line-height:1.31;font-weight:760;color:#253c53}
+.final .small{margin-top:.95mm;font-size:5.9pt;line-height:1.25;color:#687486}
+
+/* Page 4 */
+.atlas-intro{margin-top:3.4mm;font-size:7.25pt;line-height:1.4;color:#526074;max-width:168mm}
+.selection-rule{
+  display:inline-block;margin-left:1.5mm;padding:.58mm 1.55mm;border:1px solid #cbd9e5;
+  border-radius:99px;background:#f4f8fb;color:#42627e;font-size:5.55pt;font-weight:800;vertical-align:middle
+}
+.atlas-cta{
+  margin-top:2.35mm;display:grid;grid-template-columns:1fr auto;gap:4.2mm;align-items:center;
+  padding:2.02mm 3.15mm;border-radius:2.6mm;background:linear-gradient(100deg,#0d3455,#0b5ea8);
+  color:#fff;text-decoration:none
+}
+.atlas-cta .cta-kicker{
+  font-size:5.18pt;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#bcd8ec;margin-bottom:.45mm
+}
+.atlas-cta .cta-title{font-size:8pt;line-height:1.16;font-weight:820}
+.atlas-cta .cta-sub{margin-top:.45mm;font-size:5.35pt;line-height:1.22;color:#dceaf5}
+.atlas-cta .cta-action{min-width:28mm;text-align:right;font-size:6.32pt;font-weight:820;line-height:1.17}
+.atlas-cta .cta-action span{display:block;margin-top:.27mm;font-size:4.55pt;font-weight:600;color:#d3e6f3;word-break:break-all}
+.atlas-stats{margin-top:1.95mm;display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.atlas-stat{border:1px solid var(--line);background:#f7f9fb;border-radius:2.2mm;padding:1.75mm 2.5mm}
+.atlas-stat b{display:block;font-size:8.85pt;color:var(--navy);line-height:1.1}
+.atlas-stat span{display:block;margin-top:.43mm;font-size:5.42pt;color:#738093}
+.hero-paper{
+  margin-top:2.4mm;display:grid;grid-template-columns:24mm minmax(0,1fr) 30mm;gap:3.3mm;align-items:center;
+  padding:2.8mm 3.35mm;border-radius:3mm;color:#fff;background:linear-gradient(105deg,#0d3455,#0b5ea8);
+  text-decoration:none
+}
+.hero-rank{
+  min-width:0;overflow:hidden;font-size:8.45pt;line-height:1.07;font-weight:860;
+  letter-spacing:.025em;white-space:nowrap;color:#fff
+}
+.hero-rank small{
+  display:block;margin-top:.92mm;font-size:4.92pt;line-height:1.19;letter-spacing:.07em;
+  white-space:normal;color:#c9e0f0
+}
+.hero-paper>div:nth-child(2){min-width:0}
+.hero-paper .paper-title{font-size:8.35pt;line-height:1.19;font-weight:800;overflow-wrap:anywhere}
+.hero-paper .paper-meta{margin-top:.62mm;font-size:5.55pt;line-height:1.19;color:#d8e8f4}
+.hero-paper .paper-desc{margin-top:.75mm;font-size:5.58pt;line-height:1.24;color:#eef6fb}
+.hero-cites{text-align:right;font-size:14.5pt;line-height:1;font-weight:870}
+.hero-cites span{display:block;margin-top:.55mm;font-size:4.98pt;font-weight:650;color:#d8e8f4;letter-spacing:.05em}
+.paper-columns{margin-top:1.85mm;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.paper-col{display:flex;flex-direction:column;gap:1mm}
+.atlas-paper{
+  position:relative;border:1px solid var(--line);border-radius:2.2mm;
+  padding:1.32mm 2.3mm 1.3mm 9.3mm;background:#fff;text-decoration:none;color:inherit
+}
+.atlas-paper:nth-child(even){background:#fafbfc}
+.atlas-paper .rank{
+  position:absolute;left:2.35mm;top:1.66mm;color:#71869a;font-size:5.9pt;
+  letter-spacing:.04em;font-weight:850
+}
+.atlas-paper .topline{display:flex;align-items:center;justify-content:space-between;gap:1.3mm;margin-bottom:.4mm}
+.atlas-paper .tag{font-size:4.8pt;font-weight:800;text-transform:uppercase;letter-spacing:.047em;color:#55718b}
+.atlas-paper .citecount{white-space:nowrap;font-size:5.35pt;font-weight:850;color:#0b5ea8}
+.atlas-paper .title{font-size:6.2pt;line-height:1.15;font-weight:790;color:#253a50}
+.atlas-paper .authors{margin-top:.37mm;font-size:4.8pt;line-height:1.12;color:#7a8594}
+.atlas-paper .desc{margin-top:.4mm;font-size:4.95pt;line-height:1.16;color:#586678}
+.atlas-foot{
+  margin-top:1.2mm;padding-top:.95mm;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:1fr auto;gap:5mm;font-size:4.78pt;line-height:1.2;color:#7b8694;padding-right:18mm
+}
+.atlas-foot strong{color:#4a5d70}
+.sources{
+  margin-top:1.85mm;border-top:1px solid var(--line);padding-top:1.5mm;
+  display:grid;grid-template-columns:20mm 1fr;gap:3mm
+}
+.sources .label{font-size:5.8pt;font-weight:820;color:#40556a}
+.sources ol{margin:0;padding-left:4mm;columns:2;column-gap:5mm}
+.sources li{break-inside:avoid;margin:0 0 .65mm;font-size:4.9pt;line-height:1.22;color:#75808e}
+.page4 .pageno{bottom:7mm}
+a{color:inherit}
+
+@media print{
+  html,body{background:#fff}
+  .page{margin:0;box-shadow:none}
+  @page{size:A4 portrait;margin:0}
+}
+@media screen and (max-width:850px){
+  .page{width:100%;height:auto;min-height:297mm;margin:0 0 8px;box-shadow:none}
+}
+
+.review-flow{
+  margin-top:3.3mm;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1.8mm;
+}
+.review-step{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:2.3mm;
+  background:#fafbfd;
+  padding:2.7mm 2.6mm;
+  min-height:28mm;
+}
+.review-step:not(:last-child)::after{
+  content:"→";
+  position:absolute;
+  right:-4.2mm;
+  top:10mm;
+  color:#92a5b7;
+  font-size:8pt;
+  font-weight:800;
+}
+.review-step b{
+  display:block;
+  font-size:6.8pt;
+  color:#2b4b65;
+  line-height:1.25;
+}
+.review-step span{
+  display:block;
+  margin-top:.7mm;
+  font-size:5.45pt;
+  line-height:1.3;
+  color:#697687;
+}
+.workshop-box{
+  margin-top:3.2mm;
+  display:grid;
+  grid-template-columns:38mm 1fr;
+  gap:4mm;
+  padding:3.2mm 3.6mm;
+  border-radius:3mm;
+  background:linear-gradient(105deg,#eef5fb,#f8fafc);
+  border:1px solid #ceddea;
+}
+.workshop-box .wb-title{
+  font-size:7.8pt;
+  line-height:1.35;
+  font-weight:820;
+  color:#194f78;
+}
+.workshop-box .wb-text{
+  font-size:6.45pt;
+  line-height:1.38;
+  color:#53677a;
+}
+.three-tests{
+  margin-top:3mm;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2.6mm;
+}
+.test-card{
+  border-top:1mm solid #7e9db7;
+  background:#f8fafc;
+  padding:2.8mm 3mm;
+  min-height:25mm;
+}
+.test-card h3{
+  font-size:7.25pt;
+  color:#2d4d67;
+  margin-bottom:.85mm;
+}
+.test-card p{
+  font-size:5.95pt;
+  line-height:1.3;
+  color:#5c6979;
+}
+
+/* Page 4 readability tuning: use available vertical room */
+.page4 .atlas-intro{font-size:7.5pt;line-height:1.44;margin-top:3.7mm}
+.page4 .atlas-cta{margin-top:2.7mm;padding:2.3mm 3.3mm}
+.page4 .atlas-stats{margin-top:2.25mm}
+.page4 .atlas-stat{padding:2mm 2.7mm}
+.page4 .hero-paper{margin-top:2.8mm;padding:3.15mm 3.55mm}
+.page4 .hero-paper .paper-title{font-size:8.7pt;line-height:1.22}
+.page4 .hero-paper .paper-desc{font-size:5.9pt;line-height:1.28;margin-top:.9mm}
+.page4 .paper-columns{margin-top:2.25mm;gap:2.7mm}
+.page4 .paper-col{gap:1.25mm}
+.page4 .atlas-paper{padding:1.65mm 2.55mm 1.6mm 9.9mm}
+.page4 .atlas-paper .rank{top:2mm;left:2.55mm}
+.page4 .atlas-paper .tag{font-size:5.02pt}
+.page4 .atlas-paper .citecount{font-size:5.65pt}
+.page4 .atlas-paper .title{font-size:6.65pt;line-height:1.2}
+.page4 .atlas-paper .authors{font-size:5.08pt;line-height:1.18;margin-top:.5mm}
+.page4 .atlas-paper .desc{font-size:5.28pt;line-height:1.24;margin-top:.55mm}
+.page4 .atlas-foot{margin-top:1.5mm;padding-top:1.2mm;font-size:5pt;line-height:1.25}
+.page4 .sources{margin-top:2.4mm;padding-top:1.9mm}
+.page4 .sources li{font-size:5.18pt;line-height:1.28;margin-bottom:.85mm}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+<div class="topbar"></div>
+<div class="inner">
+  <div class="eyebrow">Conference on Robot Learning · Robotics × Machine Learning</div>
+  <h1>CoRL</h1>
+  <div class="subtitle">
+    <strong>Conference on Robot Learning</strong><br>
+    machine learning을 robot에 “적용”하는 데서 끝나지 않고, learning이 perception·action·interaction·embodiment를 실제로 어떻게 바꾸는지를 집중적으로 다루는 selective single-track conference
+  </div>
+
+  <div class="hero">
+    <div class="big">
+      CoRL을 단순히 <strong>“robotics 논문이 많이 나오는 ML conference”</strong>라고 이해하면 핵심을 놓치게 된다.
+      CoRL는 처음부터 <strong>robotics와 machine learning 두 community를 같은 문제 위에서 만나게 하기 위해</strong> 만들어졌다.
+      학습 방법 자체보다, 그 방법이 robot의 sensing·decision·control·data·embodiment와 어떻게 맞물리는지가 중요하다.
+    </div>
+    <div class="small">
+      2026 CFP는 CoRL을 <strong>selective, single-track international conference</strong>라고 명시한다.
+      또한 submission은 core robotics problem을 중심으로 해야 하며, 제안한 model·algorithm·dataset·benchmark가 robotics에 왜 의미 있는지를 보여야 한다.
+      robotics focus가 없는 논문은 full review 없이 반환될 수 있다.
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>Since 2017</b><span>Mountain View에서 시작한 robot-learning 전문 annual conference</span></div>
+    <div class="fact"><b>Single Track</b><span>robot learning의 서로 다른 문제를 같은 technical conversation 안에 둠</span></div>
+    <div class="fact"><b>8 Pages</b><span>CoRL 2026 initial submission main text · camera-ready는 9쪽 허용</span></div>
+    <div class="fact"><b>PMLR + OpenReview</b><span>archival proceedings + 공개 가능한 review ecosystem</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Identity</div>
+        <h2>CoRL은 “learning”보다 “robot learning”을 본다</h2>
+      </div>
+      <div class="section-note">The robotics problem must remain central</div>
+    </div>
+
+    <div class="twocol">
+      <div class="box">
+        <h3>Learning method가 아니라 robot capability가 출발점</h3>
+        <p>
+          RL·imitation·foundation model·world model·self-supervision 같은 방법론은 모두 환영되지만,
+          논문의 중심 질문은 <strong>robot이 무엇을 더 잘 인지·학습·조작·이동·상호작용하게 되는가</strong>여야 한다.
+          일반 ML benchmark의 성능 향상을 robot dataset으로 보여주는 것만으로는 CoRL의 목적과 충분히 맞지 않을 수 있다.
+        </p>
+      </div>
+      <div class="box soft">
+        <h3>Simulation을 허용하지만 embodiment를 잊으면 안 된다</h3>
+        <p>
+          2026 CFP는 real-robot experiment를 권장하며,
+          simulation experiment라면 <strong>실제 robot으로 transfer될 수 있다는 설득력 있는 evidence</strong>를 요구한다.
+          즉, simulation 자체가 문제가 아니라 dynamics·contact·sensor·action·data collection이라는 physical reality를 어떻게 다루는지가 중요하다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Scope</div>
+        <h2>Robot learning이라는 한 축 안에서도 상당히 넓다</h2>
+      </div>
+    </div>
+
+    <div class="scope-grid">
+      <div class="scope">
+        <h3>Learning & Decision</h3>
+        <ul>
+          <li>Reinforcement · imitation · offline RL</li>
+          <li>Model-based · model-free learning</li>
+          <li>World models · latent dynamics</li>
+          <li>Learning + planning / control</li>
+          <li>Safety · uncertainty · generalization</li>
+        </ul>
+      </div>
+      <div class="scope">
+        <h3>Perception · Data · Foundation Models</h3>
+        <ul>
+          <li>Representation learning</li>
+          <li>Multimodal · tactile · vision</li>
+          <li>VLM · VLA · language grounding</li>
+          <li>Robot datasets · benchmarks</li>
+          <li>Automatic data generation</li>
+        </ul>
+      </div>
+      <div class="scope">
+        <h3>Embodied Applications</h3>
+        <ul>
+          <li>Manipulation · dexterity</li>
+          <li>Navigation · autonomous driving</li>
+          <li>Legged · humanoid · aerial systems</li>
+          <li>Human–robot interaction</li>
+          <li>Hardware · sensors for learning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="tag">2026 CFP의<br>가장 중요한 기준</div>
+      <div class="txt">
+        <b>“Submissions should focus on a core robotics problem.”</b>
+        그리고 모든 submission은 limiting assumptions·failure modes·experimental limitations를 명시한
+        <b>Limitations section</b>을 반드시 포함해야 한다.
+        learning result가 어디까지 유효하고 어디서 깨지는지까지 연구 결과의 일부로 보는 문화다.
+      </div>
+    </div>
+
+    <div class="identity-grid">
+      <div class="identity-card">
+        <h3>Embodiment</h3>
+        <p>robot body, action space, contact, sensor, dynamics가 generic ML problem을 robotics problem으로 바꾼다.</p>
+      </div>
+      <div class="identity-card">
+        <h3>Data</h3>
+        <p>누가 어떻게 demonstration을 모으고, teleoperate하고, simulate하고, scale하는지가 algorithm만큼 중요하다.</p>
+      </div>
+      <div class="identity-card">
+        <h3>Generalization</h3>
+        <p>새 image가 아니라 새 object·task·scene·language·embodiment에서 행동이 유지되는지를 묻는다.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="pageno">01 / 04</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+<div class="topbar"></div>
+<div class="inner">
+  <div class="page-title-row">
+    <div>
+      <div class="eyebrow">History & Research Culture</div>
+      <h2>2017년부터 10년 — robot learning이 독립 community가 된 과정</h2>
+    </div>
+    <div class="num">02</div>
+  </div>
+
+  <section class="section">
+    <div class="timeline">
+      <div class="event">
+        <div class="year">2017</div>
+        <div class="txt"><strong>첫 CoRL이 Mountain View에서 개최.</strong> Ken Goldberg·Sergey Levine·Vincent Vanhoucke가 General Co-Chairs를 맡았고, IFRR의 조직 지원과 PMLR publication을 통해 robotics × ML의 독립 conference가 출범했다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2018–19</div>
+        <div class="txt"><strong>Zurich → Osaka</strong>로 이어지며 빠르게 국제화된다. 2019 공식 소개는 첫 두 edition에 약 350명의 robotics·ML 연구자가 모였다고 기록한다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2020–22</div>
+        <div class="txt"><strong>Boston → London → Auckland.</strong> deep RL·imitation·representation learning이 manipulation과 locomotion을 넘어 navigation·autonomous driving·safety·simulation으로 확장된다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2023</div>
+        <div class="txt"><strong>Atlanta.</strong> RT-2, VoxPoser, SayPlan, language-to-reward, uncertainty-aware LLM planning 등 foundation-model 시대의 robot learning이 본격적으로 program의 중심에 들어온다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2024</div>
+        <div class="txt"><strong>Munich · 8th edition.</strong> 공식 사이트 기준 671 submissions. humanoid whole-body learning, diffusion policy, differentiable simulation, VLM/VLA, generalist policy가 빠르게 증가했다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2025</div>
+        <div class="txt"><strong>Seoul COEX.</strong> Humanoids 2025와 co-location. main oral program이 Manipulation · Perception · Planning/Safety/Robustness · Locomotion · Humanoid/Hardware로 나뉘며 현재 CoRL의 breadth를 잘 보여줬다.</div>
+      </div>
+      <div class="event">
+        <div class="year">2026</div>
+        <div class="txt"><strong>10th Conference on Robot Learning · Austin, Texas · Nov 9–12.</strong> robotics focus, Limitations section, reciprocal reviewing, Gen-AI disclosure 등 review/process 정책을 더 명시적으로 강화했다.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge">
+    <div class="dark">
+      <h3>CoRL과 NeurIPS/ICML/ICLR의 차이는 “난이도”가 아니다</h3>
+      <p>
+        generic ML venue에서 robot이 하나의 application domain일 수 있다면,
+        CoRL에서는 <strong>robotics constraint 자체가 learning problem을 정의</strong>하는 경우가 많다.
+      </p>
+      <p>
+        적은 real data, expensive interaction, embodiment shift, contact dynamics,
+        partial observability, human supervision, safety constraint가
+        method design과 evaluation의 중심으로 들어오는 것이 자연스럽다.
+      </p>
+    </div>
+
+    <div class="white">
+      <h3>CoRL 2026 review culture에서 눈에 띄는 점</h3>
+      <ul>
+        <li>double-blind OpenReview이며 accepted paper와 reviews는 decision 후 공개·de-anonymize된다.</li>
+        <li>accepted paper는 Proceedings of Machine Learning Research(PMLR)에 출판된다.</li>
+        <li>최소 두 명의 reviewer를 목표로 한다.</li>
+        <li>모든 submission은 qualified author 한 명을 reviewer로 지정하는 reciprocal reviewing 원칙이 있다.</li>
+        <li>한 author가 3편 이상 제출하면 원칙적으로 reviewer participation이 필요하다.</li>
+        <li>초기 점수가 일정 기준에 못 미치면 rebuttal 없이 first-round rejection 후보가 될 수 있다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="currentbox">
+    <div class="head">CoRL 2026 — current submission snapshot</div>
+    <div class="currentgrid">
+      <div><b>May 28, 2026</b><span>paper deadline · AoE · closed</span></div>
+      <div><b>8 pages</b><span>initial main text · refs/appendix excluded</span></div>
+      <div><b>9 pages</b><span>camera-ready main text · new in 2026</span></div>
+      <div><b>1-page rebuttal</b><span>invited papers · factual corrections focus</span></div>
+      <div><b>Nov 9–12</b><span>Austin, Texas · 10th CoRL</span></div>
+    </div>
+  </div>
+
+  <div class="program-anatomy">
+    <div class="pa-head">
+      <div class="pa-title">Single-track이 만드는<br>CoRL의 연구 conversation</div>
+      <div class="pa-text">
+        manipulation researcher가 locomotion·driving·safe control·VLA 발표를 같은 program에서 보고,
+        ML researcher가 robot hardware와 data-collection constraint를 반복해서 접하게 된다.
+        이 구조 때문에 “내 benchmark에서 이겼다”보다 서로 다른 robot-learning problems 사이에 전달되는 principle이 중요해진다.
+      </div>
+    </div>
+    <div class="program-tags">
+      <span>Manipulation</span>
+      <span>Perception</span>
+      <span>Planning</span>
+      <span>Safety & Robustness</span>
+      <span>Locomotion</span>
+      <span>Humanoids</span>
+      <span>Hardware</span>
+      <span>Navigation</span>
+      <span>Autonomous Driving</span>
+      <span>World Models</span>
+      <span>Foundation Models</span>
+      <span>Datasets & Benchmarks</span>
+    </div>
+  </div>
+
+  <div class="review-flow">
+    <div class="review-step"><b>01 · Submit</b><span>8-page main text, double-blind, mandatory Limitations section.</span></div>
+    <div class="review-step"><b>02 · Review</b><span>OpenReview 기반. 최소 2 reviewers를 목표로 하고 AC/SAC가 판단을 조정.</span></div>
+    <div class="review-step"><b>03 · Triage</b><span>weak accept 이상 score가 전혀 없는 paper는 rebuttal 없는 1차 reject 후보가 될 수 있음.</span></div>
+    <div class="review-step"><b>04 · Rebuttal</b><span>남은 paper는 1-page PDF rebuttal. factual error를 바로잡는 데 집중.</span></div>
+    <div class="review-step"><b>05 · Present</b><span>accepted paper는 모두 poster, 일부는 oral spotlight. 최종 논문은 PMLR archival proceedings.</span></div>
+  </div>
+
+  <div class="workshop-box">
+    <div class="wb-title">2026: “workshops should be<br>workshops again”</div>
+    <div class="wb-text">
+      CoRL 2026 workshop CFP는 최근 workshop이 mini-conference처럼 연속 invited talk 중심이 된 흐름을 명시적으로 비판하고,
+      <strong>open problem을 함께 풀고 토론하는 interactive format</strong>으로 돌아가겠다고 선언했다.
+      speaker를 소수로 제한하고 breakout·brainstorming·live demo를 권장하며, 행사 뒤에는 whitepaper나 community report 같은
+      <strong>workshop artifact</strong>도 요구한다. CoRL가 단순 paper-selection venue보다 research community 형성을 중요하게 본다는 좋은 사례다.
+    </div>
+  </div>
+</div>
+<div class="pageno">02 / 04</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page page3">
+<div class="topbar"></div>
+<div class="inner">
+  <div class="page-title-row">
+    <div>
+      <div class="eyebrow">How to Read and Write a CoRL Paper</div>
+      <h2>무엇이 “CoRL다운 논문”을 만드는가</h2>
+    </div>
+    <div class="num">03</div>
+  </div>
+
+  <div class="hero" style="margin-top:3.65mm">
+    <div class="big">
+      CoRL다운 paper는 <strong>최신 ML method를 robot benchmark에 적용한 논문</strong>보다,
+      robot learning의 병목 때문에 새로운 learning formulation·data strategy·representation·evaluation이 필요해진 논문에 가깝다.
+    </div>
+    <div class="small">
+      learning은 목적이 아니라 robot capability를 만드는 수단이다.
+      결국 좋은 CoRL paper는 “이 model이 새롭다”와 함께 “이 robot problem은 이제 이전과 다르게 풀린다”를 보여줘야 한다.
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="matrix">
+      <div class="row header">
+        <div>관점</div><div>ML-paper-shaped</div><div>CoRL-shaped</div>
+      </div>
+      <div class="row">
+        <div class="label">Problem</div>
+        <div>새 architecture를 robotics dataset에서 평가</div>
+        <div>robot의 interaction·embodiment·data·safety 병목이 learning problem을 정의</div>
+      </div>
+      <div class="row">
+        <div class="label">Generalization</div>
+        <div>held-out validation/test distribution</div>
+        <div>new task · object · scene · instruction · user · embodiment · dynamics로 확장</div>
+      </div>
+      <div class="row">
+        <div class="label">Data</div>
+        <div>dataset이 주어진 뒤 model design을 최적화</div>
+        <div>어떤 data를 어떻게 모으고 재사용·합성·teleoperate할지 자체가 contribution</div>
+      </div>
+      <div class="row">
+        <div class="label">Evaluation</div>
+        <div>offline metric과 benchmark leaderboard</div>
+        <div>task success · real interaction · transfer · failure · intervention까지 robotics consequence 측정</div>
+      </div>
+      <div class="row">
+        <div class="label">Simulation</div>
+        <div>simulation result 자체가 충분한 algorithm test</div>
+        <div>physical robot에 왜 옮겨갈지 또는 어떤 reality gap을 다루는지 설득</div>
+      </div>
+      <div class="row">
+        <div class="label">Limitations</div>
+        <div>discussion 마지막에 간략히 기술</div>
+        <div>2026 기준 mandatory section — limiting assumption과 failure mode를 명시적으로 연구 결과에 포함</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="framing">
+    <div class="frame ml">
+      <div class="label">ML applied to robotics</div>
+      <div class="sample">
+        “최신 transformer backbone을 robot dataset에 적용해 기존 model 대비 평균 accuracy를 개선했다.”
+      </div>
+      <div class="explain">
+        결과가 좋아도 robot action, data collection, embodiment, downstream task와 연결되지 않으면
+        왜 CoRL에서 다뤄야 하는지가 약해질 수 있다.
+      </div>
+    </div>
+    <div class="frame corl">
+      <div class="label">CoRL-shaped</div>
+      <div class="sample">
+        “real robot data가 적고 task가 계속 바뀌는 문제를 해결하기 위해 representation/data/policy를 새롭게 설계하고,
+        unseen task와 physical execution에서 generalization을 검증한다.”
+      </div>
+      <div class="explain">
+        RT-2, R3M, DayDreamer, ReSkin처럼 learning contribution이 robot system의 data regime·sensor·action과 직접 맞물리는 사례가 좋은 예다.
+      </div>
+    </div>
+  </div>
+
+  <section class="lessons">
+    <div>
+      <div class="section-kicker" style="margin-bottom:1.65mm">What students should learn</div>
+      <div class="lesson-list">
+        <div class="lesson">
+          <h3>“robotics focus”를 introduction 첫 문단에서 증명한다</h3>
+          <p>method를 먼저 소개하지 말고, 어떤 physical/interactive constraint 때문에 기존 learning approach가 부족한지 보여준다.</p>
+        </div>
+        <div class="lesson">
+          <h3>Data engine을 method의 부록처럼 다루지 않는다</h3>
+          <p>demonstration source, teleoperation, synthetic data, replay, pretraining corpus가 policy behavior를 결정한다. 데이터 설계도 contribution일 수 있다.</p>
+        </div>
+        <div class="lesson">
+          <h3>Real robot이 어렵다면 transferability를 더 엄격하게 설명한다</h3>
+          <p>simulation-only result는 dynamics·sensor·contact·latency 차이를 왜 견딜지 evidence가 필요하다. “나중에 real에서 해보겠다”는 충분하지 않다.</p>
+        </div>
+        <div class="lesson">
+          <h3>Generalization claim의 축을 정확히 쓴다</h3>
+          <p>새 object인지, 새 language인지, 새 task인지, 새 embodiment인지 구분하지 않으면 “generalist”라는 말이 너무 쉽게 커진다.</p>
+        </div>
+        <div class="lesson">
+          <h3>Limitations section을 방어적으로 쓰지 않는다</h3>
+          <p>failure mode와 limiting assumption을 정확히 쓰면 후속 연구의 benchmark가 된다. CoRL 2026이 이를 mandatory로 만든 이유와도 맞닿아 있다.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="submit">
+      <h3>CoRL 2026 Snapshot</h3>
+      <div class="big">AUSTIN<small>10th CoRL · Nov 9–12, 2026</small></div>
+      <ul>
+        <li><b>Scope:</b> robotics × machine learning</li>
+        <li><b>Format:</b> selective · single-track</li>
+        <li><b>Review:</b> double-blind · OpenReview</li>
+        <li><b>Initial:</b> 8 main-text pages</li>
+        <li><b>Camera-ready:</b> 9 main-text pages</li>
+        <li><b>Limitations:</b> mandatory</li>
+        <li><b>Video:</b> ≤ 250 MB · ~3 min suggested</li>
+        <li><b>Proceedings:</b> PMLR</li>
+      </ul>
+    </aside>
+  </section>
+
+
+  <div class="three-tests">
+    <div class="test-card">
+      <h3>Test 1 · Robotics Relevance</h3>
+      <p>robot이 아니어도 동일하게 성립하는 문제인가? 그렇다면 CoRL에서 왜 필요한지 더 강한 연결이 필요하다.</p>
+    </div>
+    <div class="test-card">
+      <h3>Test 2 · Physical Transfer</h3>
+      <p>simulation에서만 보인 효과가 sensor·contact·latency·dynamics가 달라져도 남을 이유가 설명되는가?</p>
+    </div>
+    <div class="test-card">
+      <h3>Test 3 · Generalization Axis</h3>
+      <p>“generalization”이 task·object·scene·language·user·embodiment 중 정확히 무엇을 뜻하는지 실험과 문장이 일치하는가?</p>
+    </div>
+  </div>
+
+  <div class="final">
+    <div class="big">
+      가장 간결하게 말하면, <strong>CoRL은 “learning algorithm을 위한 robotics benchmark”보다
+      “robotics가 learning에게 던지는 어려운 질문”을 모으는 conference</strong>에 가깝다.
+    </div>
+    <div class="small">
+      그래서 robot foundation model처럼 scale이 큰 연구와 ReSkin 같은 tactile hardware,
+      Lyapunov-barrier safety, deformable-object benchmark, quadruped locomotion이 같은 venue 안에서 자연스럽게 공존한다.
+    </div>
+  </div>
+</div>
+<div class="pageno">03 / 04</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page page4">
+<div class="topbar"></div>
+<div class="inner">
+  <div class="page-title-row">
+    <div>
+      <div class="eyebrow">Representative CoRL Papers · Diversity-Oriented Selection</div>
+      <h2>대표 논문으로 보는 CoRL의 robot-learning 스펙트럼</h2>
+    </div>
+    <div class="num">04</div>
+  </div>
+
+  <div class="atlas-intro">
+    이 페이지는 citation 순위를 그대로 옮긴 목록이 아니다.
+    <strong>RoboPaper Atlas 기준 100회 이상 인용된 CoRL 논문</strong>을 후보군으로 두고,
+    그중 <strong>서로 다른 robot-learning problem과 embodiment를 최대한 넓게 보여주는 연구</strong>를 골랐다.
+    VLA·language grounding·3-D perception·legged RL·manipulation·representation learning·autonomous driving·world models·cooperative perception·uncertainty/HRI·humanoid·deformable objects·safe control·aerial simulation·tactile hardware까지 CoRL의 폭을 보여주는 것이 목적이다.
+    <span class="selection-rule">100+ citations · diversity first</span>
+  </div>
+
+  <a class="atlas-cta" href="https://gisbi-kim.github.io/robopaper-atlas/explorer.html?v=corl" target="_blank" rel="noopener">
+    <div>
+      <div class="cta-kicker">Interactive source · explore the full CoRL corpus</div>
+      <div class="cta-title">RoboPaper Atlas · CoRL Explorer</div>
+      <div class="cta-sub">CoRL 전체 논문을 연도 · citation · 저자 · 제목으로 직접 탐색하고 정렬할 수 있다.</div>
+    </div>
+    <div class="cta-action">OPEN EXPLORER ↗<span>gisbi-kim.github.io/robopaper-atlas/explorer.html?v=corl</span></div>
+  </a>
+
+  <div class="atlas-stats">
+    <div class="atlas-stat"><b>1,257</b><span>CoRL papers indexed</span></div>
+    <div class="atlas-stat"><b>126</b><span>h-index in current filter</span></div>
+    <div class="atlas-stat"><b>22</b><span>median citations / paper</span></div>
+    <div class="atlas-stat"><b>100+</b><span>selection threshold for this page</span></div>
+  </div>
+
+  <a class="hero-paper" href="https://proceedings.mlr.press/v229/zitkovich23a.html">
+    <div class="hero-rank">LANDMARK<small>VISION-LANGUAGE-ACTION · 2023</small></div>
+    <div>
+      <div class="paper-title">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</div>
+      <div class="paper-meta">Brianna Zitkovich · Tianhe Yu · Sichun Xu · Peng Xu · Ted Xiao · et al.</div>
+      <div class="paper-desc">
+        Internet-scale vision-language pretraining과 robot trajectory data를 하나의 end-to-end model에 결합해
+        visual observation에서 직접 robot action token을 생성하고, web knowledge가 physical control의 generalization과 semantic reasoning으로 이어질 수 있음을 보였다.
+        CoRL이 robot learning의 scale과 foundation-model 시대를 받아들인 상징적 논문이다.
+      </div>
+    </div>
+    <div class="hero-cites">3,901<span>ATLAS CITATIONS</span></div>
+  </a>
+
+  <div class="paper-columns">
+    <div class="paper-col">
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v205/ichter23a.html">
+        <div class="rank">01</div>
+        <div class="topline"><div class="tag">Language Grounding · Planning · 2022</div><div class="citecount">3,519 citations</div></div>
+        <div class="title">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</div>
+        <div class="authors">Brian Ichter · Anthony Brohan · Yevgen Chebotar · Chelsea Finn · et al.</div>
+        <div class="desc">LLM의 semantic task knowledge를 robot skill의 affordance/value와 결합해 “말이 되는 계획”을 “실제로 가능한 행동”으로 grounding한 SayCan 계열의 landmark.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v164/wang22b.html">
+        <div class="rank">02</div>
+        <div class="topline"><div class="tag">3-D Perception · Autonomous Driving · 2021</div><div class="citecount">1,149 citations</div></div>
+        <div class="title">DETR3D: 3D Object Detection from Multi-view Images via 3D-to-2D Queries</div>
+        <div class="authors">Yue Wang · Vitor Guizilini · Tianyuan Zhang · Yilun Wang · Hang Zhao · Justin Solomon</div>
+        <div class="desc">3-D object queries를 여러 camera view의 2-D feature와 연결해 multi-camera 3-D detection을 end-to-end set prediction으로 푼 perception landmark.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v164/rudin22a.html">
+        <div class="rank">03</div>
+        <div class="topline"><div class="tag">Legged RL · Massive Parallelism · 2021</div><div class="citecount">1,041 citations</div></div>
+        <div class="title">Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning</div>
+        <div class="authors">Nikita Rudin · David Hoeller · Philipp Reist · Marco Hutter</div>
+        <div class="desc">단일 GPU에서 대규모 parallel simulation을 활용해 quadruped locomotion policy training 시간을 획기적으로 줄이고 실제 robot task로 연결한 대표 legged-learning 연구.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v164/shridhar22a.html">
+        <div class="rank">04</div>
+        <div class="topline"><div class="tag">Language Manipulation · 2021</div><div class="citecount">984 citations</div></div>
+        <div class="title">CLIPort: What and Where Pathways for Robotic Manipulation</div>
+        <div class="authors">Mohit Shridhar · Lucas Manuelli · Dieter Fox</div>
+        <div class="desc">CLIP의 semantic “what”과 Transporter의 spatial “where”를 결합해 language-conditioned pick-and-place를 semantic understanding과 pixel-level precision으로 분리했다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v205/nair23a.html">
+        <div class="rank">05</div>
+        <div class="topline"><div class="tag">Representation Learning · 2022</div><div class="citecount">960 citations</div></div>
+        <div class="title">R3M: A Universal Visual Representation for Robot Manipulation</div>
+        <div class="authors">Suraj Nair · Aravind Rajeswaran · Vikash Kumar · Chelsea Finn · Abhinav Gupta</div>
+        <div class="desc">diverse human video에서 visual representation을 pretrain하고 frozen perception module로 재사용해 적은 robot data로 downstream manipulation을 학습하는 방향을 강화했다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v155/zhao21b.html">
+        <div class="rank">06</div>
+        <div class="topline"><div class="tag">Motion Forecasting · Driving · 2020</div><div class="citecount">739 citations</div></div>
+        <div class="title">TNT: Target-Driven Trajectory Prediction</div>
+        <div class="authors">Hang Zhao · Jiyang Gao · Tian Lan · Chen Sun · et al.</div>
+        <div class="desc">future trajectory를 직접 회귀하기보다 feasible target endpoint를 먼저 예측하고 trajectory를 생성·score하는 구조로 autonomous-driving motion forecasting의 대표 baseline이 됐다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v205/wu23c.html">
+        <div class="rank">07</div>
+        <div class="topline"><div class="tag">World Models · Physical Robot Learning · 2022</div><div class="citecount">550 citations</div></div>
+        <div class="title">DayDreamer: World Models for Physical Robot Learning</div>
+        <div class="authors">Philipp Wu · Alejandro Escontrela · Danijar Hafner · Pieter Abbeel · Ken Goldberg</div>
+        <div class="desc">learned world model 안의 imagination으로 data-efficient policy learning을 수행해 simulator 없이도 실제 robot에서 locomotion·manipulation·navigation을 학습할 수 있음을 보였다.</div>
+      </a>
+
+    </div>
+
+    <div class="paper-col">
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v205/xu23a.html">
+        <div class="rank">08</div>
+        <div class="topline"><div class="tag">Cooperative Perception · Multi-Agent · 2022</div><div class="citecount">409 citations</div></div>
+        <div class="title">CoBEVT: Cooperative Bird's Eye View Semantic Segmentation with Sparse Transformers</div>
+        <div class="authors">Runsheng Xu · Zhengzhong Tu · Hao Xiang · Wei Shao · Bolei Zhou · Jiaqi Ma</div>
+        <div class="desc">multi-view·multi-agent camera feature를 sparse transformer attention으로 fusion해 connected vehicles의 cooperative BEV perception을 학습 문제로 정식화했다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v229/ren23a.html">
+        <div class="rank">09</div>
+        <div class="topline"><div class="tag">Uncertainty · Human Help · LLM Planning · 2023</div><div class="citecount">408 citations</div></div>
+        <div class="title">Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners</div>
+        <div class="authors">Allen Z. Ren · Anushri Dixit · Alexandra Bodrova · Sumeet Singh · et al.</div>
+        <div class="desc">LLM planner가 자신의 uncertainty를 calibrated하게 판단하고 ambiguous한 상황에서 사람에게 도움을 요청하도록 해 autonomy와 interaction의 경계를 명시적으로 다뤘다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v270/he25b.html">
+        <div class="rank">10</div>
+        <div class="topline"><div class="tag">Humanoid · Teleoperation · Whole-Body Learning · 2024</div><div class="citecount">340 citations</div></div>
+        <div class="title">OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning</div>
+        <div class="authors">Tairan He · Zhengyi Luo · Xialin He · Wenli Xiao · et al.</div>
+        <div class="desc">human whole-body motion을 humanoid teleoperation과 autonomy 학습으로 연결해 locomotion·manipulation을 하나의 learned whole-body system 안에서 다룬 현대적 humanoid 연구.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v155/lin21a.html">
+        <div class="rank">11</div>
+        <div class="topline"><div class="tag">Deformable Objects · Benchmark · 2020</div><div class="citecount">293 citations</div></div>
+        <div class="title">SoftGym: Benchmarking Deep Reinforcement Learning for Deformable Object Manipulation</div>
+        <div class="authors">Xingyu Lin · Yufei Wang · Jake Olkin · David Held</div>
+        <div class="desc">cloth·rope·fluid처럼 high-dimensional deformable dynamics를 다루는 simulation benchmark를 만들고 여러 model-free/model-based RL을 비교해 재현 가능한 연구 기반을 제공했다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v164/dawson22a.html">
+        <div class="rank">12</div>
+        <div class="topline"><div class="tag">Safety · Nonlinear Control · 2021</div><div class="citecount">240 citations</div></div>
+        <div class="title">Safe Nonlinear Control Using Robust Neural Lyapunov-Barrier Functions</div>
+        <div class="authors">Charles Dawson · Zengyi Qin · Sicun Gao · Chuchu Fan</div>
+        <div class="desc">neural Lyapunov/barrier function을 학습해 nonlinear·uncertain dynamics에서도 stability와 safety certificate를 control policy와 함께 다루는 learning-control bridge.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v155/song21a.html">
+        <div class="rank">13</div>
+        <div class="topline"><div class="tag">Aerial Robotics · Simulator · 2020</div><div class="citecount">248 citations</div></div>
+        <div class="title">Flightmare: A Flexible Quadrotor Simulator</div>
+        <div class="authors">Yunlong Song · Selim Naji · Elia Kaufmann · Antonio Loquercio · Davide Scaramuzza</div>
+        <div class="desc">고속 dynamics simulation과 configurable photorealistic rendering을 분리·결합할 수 있게 해 aerial robot learning의 large-scale training과 visual control 연구를 지원했다.</div>
+      </a>
+
+      <a class="atlas-paper" href="https://proceedings.mlr.press/v164/bhirangi22a.html">
+        <div class="rank">14</div>
+        <div class="topline"><div class="tag">Tactile Hardware · Self-Supervision · 2021</div><div class="citecount">109 citations</div></div>
+        <div class="title">ReSkin: Versatile, Replaceable, Lasting Tactile Skins</div>
+        <div class="authors">Raunaq Bhirangi · Tess Hellebrekers · Carmel Majidi · Abhinav Gupta</div>
+        <div class="desc">magnetic sensing과 self-supervised calibration을 이용해 저비용·교체 가능·장기 사용 가능한 tactile skin을 만들어 learning-friendly sensor hardware 자체를 contribution으로 제시했다.</div>
+      </a>
+
+    </div>
+  </div>
+
+  <div class="atlas-foot">
+    <div>
+      <strong>Selection rule.</strong> RoboPaper Atlas · Semantic Scholar citation snapshot as of 2026-08-16.
+      이 페이지는 <strong>citation ≥ 100</strong>을 최소 영향력 기준으로 사용한 뒤,
+      citation 순위가 아니라 <strong>robot-learning problem · embodiment · research-form diversity</strong>를 우선해 15편을 골랐다.
+    </div>
+    <div style="text-align:right"><strong>15 diverse landmarks</strong><br>Titles link to PMLR pages.</div>
+  </div>
+
+  <div class="sources">
+    <div class="label">Sources & data</div>
+    <ol>
+      <li>CoRL 2026 official Call for Papers / Instructions for Authors — robotics focus, single-track identity, page limits, Limitations section and review policies.</li>
+      <li>CoRL official history / past conference sites — 2017 origin, annual venue history, PMLR proceedings and 2024–26 conference development.</li>
+      <li>Proceedings of Machine Learning Research / original project pages — selected papers and technical summaries.</li>
+      <li>RoboPaper Atlas — CoRL corpus and Semantic Scholar citation snapshot, 2026-08-16; page-4 selection is editorial and diversity-oriented.</li>
+    </ol>
+  </div>
+
+</div>
+<div class="pageno">04 / 04</div>
+</section>
+
+</body>
+</html>
